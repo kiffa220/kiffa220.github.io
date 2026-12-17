@@ -433,7 +433,7 @@ textarea.in{resize:vertical;line-height:1.6}
       <span class="fl" data-t="r_cats"></span>
       <div class="chips" id="rCats"></div>
       <div id="rFullOpts"><span class="fl" data-t="r_order"></span>
-      <div class="seg" id="rGroup"><button type="button" data-rg="cat" data-t="by_cat"></button><button type="button" data-rg="date" data-t="by_date"></button><button type="button" data-rg="goal" data-t="by_goal"></button><button type="button" data-rg="task" data-t="by_task"></button></div>
+      <div class="seg" id="rGroup"><button type="button" data-rg="date" data-t="by_date"></button><button type="button" data-rg="goal" data-t="by_goal"></button><button type="button" data-rg="task" data-t="by_task"></button></div>
       <p class="hint" id="rHint"></p>
       <label class="tg" style="margin-top:8px"><span data-t="r_star"></span><input type="checkbox" class="sw" id="rStar"></label>
       <label class="tg"><span data-t="r_notes"></span><input type="checkbox" class="sw" id="rNotes" checked></label>
@@ -444,6 +444,7 @@ textarea.in{resize:vertical;line-height:1.6}
       <label class="tg"><span data-t="r_sumsec"></span><input type="checkbox" class="sw" id="rSum" checked></label>
       <label class="tg"><span data-t="r_impact"></span><input type="checkbox" class="sw" id="rImpact" checked></label>
       </div>
+      <label class="tg"><span data-t="r_plan"></span><input type="checkbox" class="sw" id="rPlan" checked></label>
       <label class="tg"><span data-t="r_sig"></span><input type="checkbox" class="sw" id="rSig" checked></label>
       <label class="fl" for="rAddr"><span data-t="r_addr"></span> <small data-t="optional"></small></label>
       <input id="rAddr" class="in" maxlength="80" data-tp="r_addr_ph" autocomplete="off">
@@ -461,7 +462,18 @@ textarea.in{resize:vertical;line-height:1.6}
 </section>
 
 <style>
-.r-kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 2px}
+.plbox{margin:6px 0 4px}.plbox .mh{margin-top:8px}
+.plr{display:flex;flex-direction:column;gap:6px;align-items:flex-start;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px;margin-top:8px;font:inherit;color:inherit;cursor:pointer}
+.plr b{font-weight:600;font-size:14.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plr.late{border-color:color-mix(in srgb,var(--red) 45%,var(--line))}
+.pls{flex:none;font-size:12px;padding:3px 9px;border-radius:99px;background:color-mix(in srgb,var(--g) 14%,transparent);color:var(--g);white-space:nowrap}
+.pls.late,.badge.late{background:color-mix(in srgb,var(--red) 16%,transparent)!important;color:var(--red)!important}
+.badge.plan{background:color-mix(in srgb,var(--g) 14%,transparent)}
+.chip.haslate small{background:var(--red);color:#fff;border-radius:99px;padding:0 7px;opacity:1}
+.vplan{border:1px solid var(--line);border-radius:14px;padding:12px 14px}.vplan.late{border-color:color-mix(in srgb,var(--red) 45%,var(--line))}.vplan.late h3{color:var(--red)}.vplan .btn{width:100%;margin-top:10px}
+.r-stat{display:flex;gap:8px;margin-top:10px}.r-stat span{flex:1;border:1px solid #d6e2da;border-radius:8px;padding:6px 8px;font-size:12px;color:#5f6f68;text-align:center}.r-stat b{display:block;font:700 18px/1.3 "Readex Pro",sans-serif;color:#2c5236}.r-stat .lt b{color:#a63a29}
+.r-tb tr.late td{color:#a63a29}
+.r-kp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 2px}
 .r-kp>div{border:1px solid #d6e2da;border-radius:10px;padding:7px 12px;background:#f6f9f7}
 .r-kp span{display:block;font-size:12px;color:#5f6f68}.r-kp b{display:block;font:700 20px/1.35 "Readex Pro",sans-serif;color:#2c5236}.r-kp small{display:block;font-size:11.5px;color:#5f6f68}
 .r-tb{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:6px}
@@ -610,20 +622,23 @@ textarea.in{resize:vertical;line-height:1.6}
   <div class="sh-body">
     <label class="fl" for="fTitle" data-t="f_title"></label>
     <input id="fTitle" class="in" maxlength="160" data-tp="f_title_ph" autocomplete="off">
-    <span class="fl" data-t="f_when"></span>
+    <span class="fl" data-t="f_status"></span>
+    <div class="seg" id="fStatus"><button type="button" data-st="done" data-t="st_done"></button><button type="button" data-st="plan" data-t="st_plan"></button></div>
+    <span class="fl" id="fWhenL" data-t="f_when"></span>
     <div class="seg" id="fMode"><button type="button" data-m="one" data-t="one_day"></button><button type="button" data-m="range" data-t="range"></button></div>
     <div class="drow" id="fOne"><input id="fDate" type="date" class="in" data-ta="f_when"><button type="button" class="chip" data-quick="0" data-t="today"></button><button type="button" class="chip" data-quick="1" data-t="yesterday"></button></div>
+    <div id="fRemRow" hidden><label class="fl" for="fRemind" data-t="f_remind"></label><select id="fRemind" class="in"><option value="" data-t="rm_none"></option><option value="0" data-t="rm_0"></option><option value="1" data-t="rm_1"></option><option value="3" data-t="rm_3"></option><option value="7" data-t="rm_7"></option></select><p class="hint" data-t="rm_hint"></p></div>
     <div class="row2" id="fRange" hidden style="margin-top:10px"><div><label class="fl" for="fFrom" style="margin-top:0" data-t="from"></label><input id="fFrom" type="date" class="in"></div><div><label class="fl" for="fTo" style="margin-top:0" data-t="to"></label><input id="fTo" type="date" class="in"></div></div>
     <button type="button" class="startg" id="fStar" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg><span data-t="f_star"></span></button>
-    <span class="fl" data-t="f_cat"></span>
-    <div class="chips" id="fCats"></div>
+    <span class="fl" data-t="f_cat" hidden></span>
+    <div class="chips" id="fCats" hidden></div>
     <div class="newcat" id="newCat" hidden><input id="ncName" class="in" data-tp="new_cat_ph" maxlength="40"><button class="btn" id="ncAdd" type="button" data-t="add_btn"></button></div>
-    <label class="fl" for="fTask" data-t="f_task"></label>
-    <select id="fTask" class="in"></select>
-    <p class="hint" id="fTaskHint" hidden></p>
     <label class="fl" for="fGoal" data-t="f_goal"></label>
     <select id="fGoal" class="in"></select>
     <p class="hint" id="fGoalHint" hidden></p>
+    <label class="fl" for="fTask" data-t="f_task"></label>
+    <select id="fTask" class="in"></select>
+    <p class="hint" id="fTaskHint" hidden></p>
     <div class="lblrow"><label class="fl" for="fDesc" data-t="f_desc"></label><button type="button" class="lnk" id="helpBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 5.4L19 9l-5.2 1.6L12 16l-1.8-5.4L5 9l5.2-1.6zM19 14l.9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9z"/></svg><span data-t="help_btn"></span></button></div>
     <div class="helper" id="helper" hidden>
       <span class="mut" data-t="help_hint"></span>
@@ -1021,6 +1036,19 @@ const numF=v=>{const n=Number(String(v??'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥�
 const fmtN=n=>Number.isInteger(n)?String(n):String(Math.round(n*100)/100);
 function numTxt(i){if(i.mFrom==null||i.mTo==null)return'';const u=(L()==='en'&&i.tr&&i.tr.mUnit)?i.tr.mUnit:(i.mUnit||''),pc=i.mFrom?Math.round((i.mTo-i.mFrom)/Math.abs(i.mFrom)*100):null;return t('num_line',fmtN(i.mFrom),fmtN(i.mTo),u).replace(/\s+/g,' ').trim()+(pc!=null&&pc!==0?` (${pc>0?'+':'−'}${Math.abs(pc)}%)`:'')}
 const taskName=id=>id?tName((PROF.tasks||[]).find(x=>x.id===id)):'';
+/* goals replace categories: an item counts under its goal; an old item with no goal follows its category when a goal has the same name, otherwise «هدف إضافي». Saved data is not changed. */
+const GX='extra',nrm=v=>String(v||'').trim().replace(/\s+/g,' ').toLowerCase();
+const myGoals=()=>(PROF.goals||[]).filter(x=>(x.t||'').trim()),myTasks=()=>(PROF.tasks||[]).filter(x=>(x.t||'').trim());
+function goalOf(i){const gs=myGoals();if(i.goal&&i.goal!==GX&&gs.some(x=>x.id===i.goal))return i.goal;
+ if(!i.goal&&i.cat){const c=CATS.find(c=>c.id===i.cat);if(c){const ns=(c.k?[T.ar['cat_'+c.k],T.en['cat_'+c.k]]:[c.n]).map(nrm).filter(Boolean),g=gs.find(x=>ns.includes(nrm(x.t))||ns.includes(nrm(x.tr&&x.tr.en)));if(g)return g.id}}return GX}
+const taskOf=i=>i.task&&i.task!==GX&&myTasks().some(x=>x.id===i.task)?i.task:GX;
+const GCOL=['#0b6b4b','#2f6fd6','#d9822b','#7a4fc9','#0f8a8a','#c2417a','#b8860b','#c4361f'];
+const goalCol=id=>{const k=myGoals().findIndex(x=>x.id===id);return k<0?'#6b7a73':GCOL[k%GCOL.length]};
+const goalLbl=id=>id===GX?t('goal_extra'):goalName(id),taskLbl=id=>id===GX?t('task_extra'):taskName(id);
+/* planned work: status 'plan', date = due date; when done it becomes an achievement dated the day it was done (due kept) */
+const isPlan=i=>i&&i.status==='plan',isLate=i=>isPlan(i)&&i.date<ymd(new Date()),DONE=()=>ITEMS.filter(i=>!isPlan(i));
+function planIn(a,b){const td=ymd(new Date());const P=ITEMS.filter(i=>isPlan(i)&&(!R.cats||R.cats.has(goalOf(i))));return {late:P.filter(i=>i.date<td&&i.date<=b).sort((x,y)=>x.date.localeCompare(y.date)),left:P.filter(i=>i.date>=td&&i.date>=a&&i.date<=b).sort((x,y)=>x.date.localeCompare(y.date))}}
+function dueTxt(i){const td=ymd(new Date());if(i.date<td)return t('pl_late')+' · '+t('pl_was',fDate(i.date));if(i.date===td)return t('pl_today');return t('pl_due',fDate(i.date))+' · '+t('pl_left',daysLbl(Math.round((pd(i.date)-pd(td))/864e5)))}
 const isPdfF=f=>!!f&&(/pdf/i.test(f.type||'')||/\.pdf$/i.test(f.name||''));
 const safeName=n=>String(n||'file').replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim()||'file';
 const TRIAL_DAYS=14,PRICE_USD=3.99;let LIC={},TRIAL=null,PAYP=PRICE_USD,DEV=false,VTAP=0;
@@ -1127,7 +1155,7 @@ async function migrate3(){
 }
 
 /* ---------- home ---------- */
-const HF={q:'',c:'',star:false};let LIMIT=60;
+const HF={q:'',c:'',star:false,plan:false};let LIMIT=60;
 const weekStart=d=>addDays(d,-d.getDay());
 function buckets(){const now=new Date(),g=SET.group,B=[];
  if(g==='day'){for(let k=13;k>=0;k--){const d=addDays(now,-k),s=ymd(d);B.push({a:s,b:s,l:String(d.getDate())})}}
@@ -1142,10 +1170,10 @@ function renderHome(){
  $('#hello').textContent=t(now.getHours()<12?'hello_m':'hello_e')+(first?(L()==='ar'?'، ':', ')+first:'');
  $('#today').textContent=DTF({weekday:'long',day:'numeric',month:'long'}).format(now);
  [...$('#gSeg').children].forEach(b=>b.classList.toggle('on',b.dataset.gv===SET.group));
- const B=buckets(),cnt=b=>ITEMS.filter(i=>ovl(i,b.a,b.b)).length,cur=B.find(b=>b.a<=td&&td<=b.b)||B[B.length-1];
+ const B=buckets(),cnt=b=>DONE().filter(i=>ovl(i,b.a,b.b)).length,cur=B.find(b=>b.a<=td&&td<=b.b)||B[B.length-1];
  const curB=SET.group==='month'?{a:ymd(new Date(now.getFullYear(),now.getMonth(),1)),b:ymd(new Date(now.getFullYear(),now.getMonth()+1,0))}:cur;
  $('#sM').textContent=cnt(curB);$('#sMl').textContent=t(SET.group==='day'?'st_day':SET.group==='week'?'st_week':'st_month');
- $('#sY').textContent=ITEMS.filter(i=>ovl(i,yy+'-01-01',yy+'-12-31')).length;
+ $('#sY').textContent=DONE().filter(i=>ovl(i,yy+'-01-01',yy+'-12-31')).length;
  $('#sF').textContent=ITEMS.reduce((n,i)=>n+(i.fileIds||[]).length,0);
  const per=B.map(cnt),mx=Math.max(1,...per);const yr=$('#yr');yr.style.gridTemplateColumns=`repeat(${B.length},minmax(0,1fr))`;
  yr.innerHTML=B.map((b,k)=>`<div class="yc${per[k]?'':' z'}${b===cur?' now':''}"><em>${per[k]||''}</em><i style="height:${per[k]?Math.max(8,Math.round(per[k]/mx*50)):3}px"></i><span>${esc(b.l)}</span></div>`).join('');
@@ -1156,44 +1184,46 @@ function renderHome(){
  if(isLocked())note=`<div class="note warn"><span>${t('locked_note')}</span><button class="lnk" type="button" data-act="pay">${t('unlock')}</button></div>`+note;
  else if(!BETA&&!isPaid()&&trialLeft()<=5)note=`<div class="note"><span>${t('trial_note',daysLbl(trialLeft()))}</span><button class="lnk" type="button" data-act="pay">${t('unlock')}</button></div>`+note;
  $('#homeNote').innerHTML=note;
- const cc=id=>ITEMS.filter(i=>i.cat===id).length;
- $('#fc').innerHTML=`<button class="chip${!HF.c&&!HF.star?' on':''}" data-fc="" type="button"><span>${t('all')}</span><small>${ITEMS.length}</small></button><button class="chip${HF.star?' on':''}" data-fstar="1" type="button"><span>${IC.star}${t('starred')}</span><small>${ITEMS.filter(i=>i.star).length}</small></button>`+CATS.filter(c=>cc(c.id)).map(c=>`<button class="chip${HF.c===c.id?' on':''}" data-fc="${esc(c.id)}" type="button" style="--c:${okColor(c.c)}"><span><i></i>${esc(cName(c))}</span><small>${cc(c.id)}</small></button>`).join('');
+ const cc=id=>DONE().filter(i=>goalOf(i)===id).length,PL=ITEMS.filter(isPlan),nLate=PL.filter(isLate).length;
+ $('#fc').innerHTML=`<button class="chip${!HF.c&&!HF.star&&!HF.plan?' on':''}" data-fc="" type="button"><span>${t('all')}</span><small>${DONE().length}</small></button>`+(PL.length?`<button class="chip${HF.plan?' on':''}${nLate?' haslate':''}" data-fplan="1" type="button"><span>${IC.cal}${t('pl_chip')}</span><small>${PL.length}</small></button>`:'')+`<button class="chip${HF.star?' on':''}" data-fstar="1" type="button"><span>${IC.star}${t('starred')}</span><small>${DONE().filter(i=>i.star).length}</small></button>`+myGoals().map(x=>x.id).concat([GX]).filter(id=>cc(id)).map(id=>`<button class="chip${HF.c===id?' on':''}" data-fc="${esc(id)}" type="button" style="--c:${goalCol(id)}"><span><i></i>${esc(goalLbl(id))}</span><small>${cc(id)}</small></button>`).join('');
  const q=HF.q.trim().toLowerCase();
  const dA=HF.from||'',dB=HF.to||'';dateLbl();
- const Lst=ITEMS.filter(i=>(!HF.c||i.cat===HF.c)&&(!HF.star||i.star)&&((!dA&&!dB)||ovl(i,dA||'0000-01-01',dB||'9999-12-31'))&&(!q||[TX(i,'title'),TX(i,'desc'),TX(i,'impact'),TX(i,'notes'),cName(catOf(i.cat)),taskName(i.task),goalName(i.goal),numTxt(i),String(i.no||''),fNo(i.no)].join(' ').toLowerCase().includes(q)));
+ const Lst=ITEMS.filter(i=>(HF.plan?isPlan(i):(!isPlan(i)||!!q))&&(!HF.c||goalOf(i)===HF.c)&&(!HF.star||i.star)&&((!dA&&!dB)||ovl(i,dA||'0000-01-01',dB||'9999-12-31'))&&(!q||[TX(i,'title'),TX(i,'desc'),TX(i,'impact'),TX(i,'notes'),goalLbl(goalOf(i)),taskLbl(taskOf(i)),numTxt(i),String(i.no||''),fNo(i.no)].join(' ').toLowerCase().includes(q)));
+ const open=PL.slice().sort((x,y)=>(isLate(y)-isLate(x))||x.date.localeCompare(y.date)),planH=(!HF.plan&&!HF.c&&!HF.star&&!q&&!dA&&!dB&&open.length)?`<div class="plbox"><div class="mh"><span>${t('pl_title')}</span><small>${open.length}${nLate?' · '+t('pl_late_n',nLate):''}</small></div>${open.slice(0,5).map(i=>`<button class="plr${isLate(i)?' late':''}" type="button" data-id="${esc(i.id)}"><b>${esc(TX(i,'title'))}</b><span class="pls${isLate(i)?' late':''}">${esc(dueTxt(i))}</span></button>`).join('')}${open.length>5?`<button class="lnk" type="button" data-fplan="1">${t('pl_all',open.length)}</button>`:''}</div>`:'';
  if(!ITEMS.length){$('#list').innerHTML=`<div class="empty"><b>${t('empty_t')}</b>${t('empty_d')}<br><div class="btns" style="max-width:260px;margin:16px auto 0"><button class="btn pri" type="button" data-act="add">${t('add')}</button></div></div>`;return}
- if(!Lst.length){$('#list').innerHTML=`<div class="empty"><b>${t('nores_t')}</b>${t('nores_d')}</div>`;return}
+ if(!Lst.length){$('#list').innerHTML=planH+(planH&&!DONE().length?'':`<div class="empty"><b>${t('nores_t')}</b>${t('nores_d')}</div>`);return}
  const groups={};Lst.forEach(i=>{const k=gKey(i);groups[k]=(groups[k]||0)+1});
- let h='',last=null;
+ let h=planH,last=null;
  for(const i of Lst.slice(0,LIMIT)){const k=gKey(i);if(k!==last){h+=`<div class="mh"><span>${esc(gLabel(k))}</span><small>${countLbl(groups[k])}</small></div>`;last=k}
-  const c=catOf(i.cat),dp=dParts(i.date),fl=(i.fileIds||[]).map(id=>FILES.get(id)).filter(Boolean),im=fl.find(isImg),rg=endOf(i)!==i.date;
+  const gid=goalOf(i),dp=dParts(i.date),fl=(i.fileIds||[]).map(id=>FILES.get(id)).filter(Boolean),im=fl.find(isImg),rg=endOf(i)!==i.date;
   const db=rg?`<b class="rg">${esc(dp.d)}–${esc(dParts(endOf(i)).d)}</b><span>${esc(dp.m)}</span>`:`<b>${esc(dp.d)}</b><span>${esc(dp.m)}</span>`;
-  h+=`<button class="it" type="button" data-id="${esc(i.id)}"><div class="it-d">${db}</div><div><div class="it-c" style="--c:${okColor(c.c)}"><i></i>${esc(cName(c))}<span class="no">#${fNo(i.no)}</span></div><div class="it-t">${i.star?IC.star:''}${esc(TX(i,'title'))}</div><div class="it-m">${rg?`<span>${IC.cal}${daysLbl(nDays(i))}</span>`:''}${TX(i,'impact')?`<span class="badge">${esc(TX(i,'impact'))}</span>`:''}${fl.length?`<span>${IC.clip}${fl.length}</span>`:''}${TX(i,'notes')?`<span>${IC.note}${t('f_notes')}</span>`:''}</div></div>${im?`<img class="thumb" alt="" src="${urlOf(im.id)}">`:'<span></span>'}</button>`}
+  h+=`<button class="it" type="button" data-id="${esc(i.id)}"><div class="it-d">${db}</div><div><div class="it-c" style="--c:${goalCol(gid)}"><i></i>${esc(goalLbl(gid))}<span class="no">#${fNo(i.no)}</span></div><div class="it-t">${i.star?IC.star:''}${esc(TX(i,'title'))}</div><div class="it-m">${isPlan(i)?`<span class="badge ${isLate(i)?'late':'plan'}">${esc(isLate(i)?t('pl_late'):t('st_plan'))}</span>`:''}${rg?`<span>${IC.cal}${daysLbl(nDays(i))}</span>`:''}${TX(i,'impact')?`<span class="badge">${esc(TX(i,'impact'))}</span>`:''}${fl.length?`<span>${IC.clip}${fl.length}</span>`:''}${TX(i,'notes')?`<span>${IC.note}${t('f_notes')}</span>`:''}</div></div>${im?`<img class="thumb" alt="" src="${urlOf(im.id)}">`:'<span></span>'}</button>`}
  if(Lst.length>LIMIT)h+=`<button class="btn more" type="button" data-act="more">${t('show_more')} (${Lst.length-LIMIT})</button>`;
  $('#list').innerHTML=h;
 }
 
 /* ---------- add / edit ---------- */
 let DR=null,dirty=false,verb=0;
+function setStatus(st){DR.status=st;const p=st==='plan';[...$('#fStatus').children].forEach(b=>b.classList.toggle('on',b.dataset.st===st));if(p&&DR.mode==='range')setMode('one');$('#fMode').hidden=p;$('#fOne').querySelectorAll('.chip').forEach(c=>c.hidden=p);$('#fRemRow').hidden=!p;$('#fWhenL').textContent=t(p?'f_due':'f_when');if(p&&!DR.id&&$('#fDate').value<=ymd(new Date()))$('#fDate').value=ymd(addDays(new Date(),7))}
 function setMode(m){DR.mode=m;[...$('#fMode').children].forEach(b=>b.classList.toggle('on',b.dataset.m===m));$('#fOne').hidden=m!=='one';$('#fRange').hidden=m!=='range'}
 function openEdit(item){
  if(isLocked()){openPay();return}
  const td=ymd(new Date());
- DR=item?{...item,files:(item.fileIds||[]).map(id=>FILES.get(id)).filter(Boolean),removed:[]}:{id:null,date:td,dateTo:'',cat:(CATS[0]||{}).id||'',star:false,files:[],removed:[]};
+ DR=item?{...item,files:(item.fileIds||[]).map(id=>FILES.get(id)).filter(Boolean),removed:[]}:{id:null,date:td,dateTo:'',cat:'',star:false,files:[],removed:[]};
  $('#edTitle').textContent=t(item?'edit_t':'new_t');
  $('#fTitle').value=item?TX(item,'title'):'';$('#fTitle').classList.remove('err');$('#fDesc').value=item?TX(item,'desc'):'';$('#fImpact').value=item?TX(item,'impact'):'';$('#fNotes').value=item?TX(item,'notes'):'';
  $('#fDate').value=DR.date;$('#fFrom').value=DR.date;$('#fTo').value=endOf(DR);
- setMode(endOf(DR)!==DR.date?'range':'one');
+ setMode(endOf(DR)!==DR.date?'range':'one');$('#fRemind').value=item&&item.remind!=null?String(item.remind):'';setStatus(item&&isPlan(item)?'plan':'done');
  $('#fStar').setAttribute('aria-pressed',String(!!DR.star));
  $('#helper').hidden=true;$('#newCat').hidden=true;$('#hWhat').value='';$('#hRes').value='';
- DR.task=item?item.task||'':'';DR.goal=item?item.goal||'':'';$('#mFrom').value=item&&item.mFrom!=null?fmtN(item.mFrom):'';$('#mTo').value=item&&item.mTo!=null?fmtN(item.mTo):'';$('#mUnit').value=item?(L()==='en'&&item.tr&&item.tr.mUnit?item.tr.mUnit:item.mUnit||''):'';renderCatPick();renderTaskPick();renderGoalPick();renderDraftFiles();dirty=false;
+ DR.task=item?taskOf(item):(myTasks().length?'':GX);DR.goal=item?goalOf(item):(myGoals().length?'':GX);$('#mFrom').value=item&&item.mFrom!=null?fmtN(item.mFrom):'';$('#mTo').value=item&&item.mTo!=null?fmtN(item.mTo):'';$('#mUnit').value=item?(L()==='en'&&item.tr&&item.tr.mUnit?item.tr.mUnit:item.mUnit||''):'';renderCatPick();renderTaskPick();renderGoalPick();renderDraftFiles();dirty=false;
  $('#shEdit').hidden=false;$('#shEdit').querySelector('.sh-body').scrollTop=0;lock();
  if(!item)setTimeout(()=>$('#fTitle').focus(),60);
 }
 async function closeEdit(force){if(!force&&dirty&&!(await ask(t('discard_q'),t('discard'),true)))return;$('#shEdit').hidden=true;DR=null;lock()}
 function renderCatPick(){$('#fCats').innerHTML=CATS.map(c=>`<button type="button" class="chip${DR.cat===c.id?' on':''}" data-cat="${esc(c.id)}" style="--c:${okColor(c.c)}"><i></i>${esc(cName(c))}</button>`).join('')+`<button type="button" class="chip" data-cat="+">${t('new_cat')}</button>`}
-function renderGoalPick(){const gs=PROF.goals||[];$('#fGoal').innerHTML=`<option value="">${esc(t('no_goal'))}</option>`+gs.map(x=>`<option value="${esc(x.id)}"${DR.goal===x.id?' selected':''}>${esc(tName(x))}${x.w!=null?' · '+x.w+'%':''}</option>`).join('');$('#fGoalHint').textContent=gs.length?'':t('goal_hint_none');$('#fGoalHint').hidden=!!gs.length}
-function renderTaskPick(){const ts=PROF.tasks||[];$('#fTask').innerHTML=`<option value="">${esc(t('no_task'))}</option>`+ts.map(x=>`<option value="${esc(x.id)}"${DR.task===x.id?' selected':''}>${esc(tName(x))}</option>`).join('');$('#fTaskHint').textContent=ts.length?'':t('task_hint_none');$('#fTaskHint').hidden=!!ts.length}
+function renderGoalPick(){const gs=myGoals();$('#fGoal').innerHTML=`<option value="" disabled${DR.goal?'':' selected'}>${esc(t('pick_goal'))}</option>`+gs.map(x=>`<option value="${esc(x.id)}"${DR.goal===x.id?' selected':''}>${esc(tName(x))}${x.w!=null?' · '+x.w+'%':''}</option>`).join('')+`<option value="${GX}"${DR.goal===GX?' selected':''}>${esc(t('goal_extra'))}</option>`;$('#fGoalHint').textContent=gs.length?'':t('goal_hint_none');$('#fGoalHint').hidden=!!gs.length}
+function renderTaskPick(){const ts=myTasks();$('#fTask').innerHTML=`<option value="" disabled${DR.task?'':' selected'}>${esc(t('pick_task'))}</option>`+ts.map(x=>`<option value="${esc(x.id)}"${DR.task===x.id?' selected':''}>${esc(tName(x))}</option>`).join('')+`<option value="${GX}"${DR.task===GX?' selected':''}>${esc(t('task_extra'))}</option>`;$('#fTaskHint').textContent=ts.length?'':t('task_hint_none');$('#fTaskHint').hidden=!!ts.length}
 function renderDraftFiles(){
  const im=DR.files.filter(isImg),dc=DR.files.filter(f=>!isImg(f));
  $('#fFiles').innerHTML=(im.length?`<div class="fgrid">${im.map(f=>`<div class="fimg"><img alt="" src="${urlOf(f.id,f)}"><button type="button" class="rmx" data-rm="${esc(f.id)}" aria-label="${t('rm_img')}">${IC.x}</button><button type="button" class="edx" data-edimg="${esc(f.id)}">${t('edit_img')}</button></div>`).join('')}</div>`:'')+dc.map(f=>`<div class="fdoc"><span class="ext">${esc(extOf(f.name))}</span><div><b>${esc(f.name)}</b><small>${fSize(f.size||0)}</small></div><button class="ib del" type="button" data-rm="${esc(f.id)}" aria-label="${t('rm_doc')}">${IC.x}</button></div>`).join('');
@@ -1218,9 +1248,14 @@ async function saveDraft(){
  let a,b;if(DR.mode==='range'){a=$('#fFrom').value;b=$('#fTo').value}else{a=$('#fDate').value;b=a}
  if(!a||!b){toast(t('err_date'));return}
  if(b<a){toast(t('err_range'));return}
+ const gv=$('#fGoal').value,tv=$('#fTask').value,plan=DR.status==='plan';
+ if(!gv){toast(t('err_goal'));$('#fGoal').focus();return}
+ if(!tv){toast(t('err_task'));$('#fTask').focus();return}
+ if(plan)b=a;
  const now=Date.now(),prev=DR.id&&ITEMS.find(i=>i.id===DR.id);
  const mF=numF($('#mFrom').value),mT=numF($('#mTo').value);if((mF==null)!==(mT==null)){toast(t('err_num'));return}
- const it={id:DR.id||uid(),no:prev&&+prev.no>0?prev.no:nextNo(),task:$('#fTask').value||'',goal:$('#fGoal').value||'',mFrom:mF,mTo:mT,mUnit:mF==null?'':$('#mUnit').value.trim(),title,date:a,dateTo:b>a?b:'',cat:DR.cat,star:!!DR.star,desc:$('#fDesc').value.trim(),impact:$('#fImpact').value.trim(),notes:$('#fNotes').value.trim(),fileIds:DR.files.map(f=>f.id),created:prev?prev.created:now,updated:now,sample:false};
+ const it={id:DR.id||uid(),no:prev&&+prev.no>0?prev.no:nextNo(),task:tv,goal:gv,mFrom:mF,mTo:mT,mUnit:mF==null?'':$('#mUnit').value.trim(),title,date:a,dateTo:b>a?b:'',cat:DR.cat,star:!!DR.star,desc:$('#fDesc').value.trim(),impact:$('#fImpact').value.trim(),notes:$('#fNotes').value.trim(),fileIds:DR.files.map(f=>f.id),created:prev?prev.created:now,updated:now,sample:false};
+ if(plan){it.status='plan';const rv=$('#fRemind').value;if(rv!=='')it.remind=+rv}else if(prev&&prev.due)it.due=prev.due;
  for(const f of DR.files.filter(f=>f.isNew)){const r={id:f.id,name:f.name,type:f.type,size:f.size,blob:f.blob,thumb:isImg(f)?await makeThumb(f.blob):''};await DB.put('files',r);FILES.set(r.id,r)}
  for(const id of DR.removed){await DB.del('files',id);FILES.delete(id);dropUrl(id)}
  await DB.put('items',it);ITEMS=ITEMS.filter(i=>i.id!==it.id);ITEMS.push(it);sortItems();
@@ -1236,8 +1271,9 @@ let VID=null;
 function openView(id){VID=id;renderView();$('#shView').hidden=false;$('#vwBody').scrollTop=0;lock()}
 function renderView(){
  const i=ITEMS.find(x=>x.id===VID);if(!i){$('#shView').hidden=true;lock();return}
- const c=catOf(i.cat),fl=(i.fileIds||[]).map(id=>FILES.get(id)).filter(Boolean),im=fl.filter(isImg),dc=fl.filter(f=>!isImg(f)),rg=endOf(i)!==i.date;
- $('#vwBody').innerHTML=`<div class="vhead"><span class="vcat" style="--c:${okColor(c.c)}"><i></i>${esc(cName(c))}</span><h2>${i.star?`<span class="vstar">${IC.star}</span>`:''}${esc(TX(i,'title'))}</h2><div class="vdate">${esc(fItemDate(i))}${rg?' · '+daysLbl(nDays(i)):''}${i.star?' · '+t('key_badge'):''}</div><div class="vmeta"><span>${t('ach_no')} <b>${fNo(i.no)}</b></span>${goalName(i.goal)?`<span>${t('goal_lbl')}: <b>${esc(goalName(i.goal))}</b></span>`:''}${taskName(i.task)?`<span>${t('task_lbl')}: <b>${esc(taskName(i.task))}</b></span>`:''}</div></div>`+
+ const gid=goalOf(i),fl=(i.fileIds||[]).map(id=>FILES.get(id)).filter(Boolean),im=fl.filter(isImg),dc=fl.filter(f=>!isImg(f)),rg=endOf(i)!==i.date;
+ $('#vwBody').innerHTML=`<div class="vhead"><span class="vcat" style="--c:${goalCol(gid)}"><i></i>${esc(goalLbl(gid))}</span><h2>${i.star?`<span class="vstar">${IC.star}</span>`:''}${esc(TX(i,'title'))}</h2><div class="vdate">${esc(fItemDate(i))}${rg?' · '+daysLbl(nDays(i)):''}${i.star?' · '+t('key_badge'):''}</div><div class="vmeta"><span>${t('ach_no')} <b>${fNo(i.no)}</b></span><span>${t('task_lbl')}: <b>${esc(taskLbl(taskOf(i)))}</b></span>${i.due&&!isPlan(i)?`<span>${t('pl_was_due')}: <b>${esc(fDate(i.due))}</b></span>`:''}</div></div>`+
+ (isPlan(i)?`<div class="vsec vplan${isLate(i)?' late':''}"><h3>${t(isLate(i)?'pl_late':'st_plan')}</h3><p>${esc(dueTxt(i))}${i.remind!=null?' · '+esc(t('f_remind'))+': '+esc(t('rm_'+i.remind)):''}</p><button class="btn pri" type="button" data-act="planDone">${t('pl_done_btn')}</button></div>`:'')+
  (numTxt(i)?`<div class="vsec"><h3>${t('v_num')}</h3><span class="vnum">${esc(numTxt(i))}</span></div>`:'')+
  (TX(i,'desc')?`<div class="vsec"><h3>${t('v_details')}</h3><p>${esc(TX(i,'desc'))}</p></div>`:'')+
  (TX(i,'impact')?`<div class="vsec"><h3>${t('v_impact')}</h3><span class="vimpact">${esc(TX(i,'impact'))}</span></div>`:'')+
@@ -1252,12 +1288,12 @@ function dlErr(e){const c=e&&e.code;return t(c==='declined'?'e_declined':c==='re
 async function saveFile(name,data){const dl=await getDL();if(!dl){toast(t('dl_na'));return false}try{await dl.save({filename:name,data});toast(t('saved'));return true}catch(e){toast(dlErr(e));return false}}
 
 /* ---------- report ---------- */
-const R={from:'',to:'',cats:null,group:'cat',star:false,notes:true,photos:true,appx:true,addr:'',kind:'full',goals:true,sum:true,impact:true,sig:true};
+const R={from:'',to:'',cats:null,group:'goal',star:false,notes:true,photos:true,appx:true,addr:'',kind:'full',goals:true,sum:true,impact:true,sig:true,plan:true};
 function range(){const n=new Date();let a=R.from||ymd(new Date(n.getFullYear(),n.getMonth(),1)),b=R.to||ymd(n);if(a>b)[a,b]=[b,a];return[a,b]}
-function selected(){const[a,b]=range();return ITEMS.filter(i=>ovl(i,a,b)&&(!R.cats||R.cats.has(i.cat))&&(!R.star||i.star)).sort((x,y)=>x.date.localeCompare(y.date)||endOf(x).localeCompare(endOf(y)))}
+function selected(){const[a,b]=range();return ITEMS.filter(i=>!isPlan(i)&&ovl(i,a,b)&&(!R.cats||R.cats.has(goalOf(i)))&&(!R.star||i.star)).sort((x,y)=>x.date.localeCompare(y.date)||endOf(x).localeCompare(endOf(y)))}
 function renderReportControls(){
  const[a,b]=range();if(document.activeElement!==$('#rFrom'))$('#rFrom').value=a;if(document.activeElement!==$('#rTo'))$('#rTo').value=b;
- $('#rCats').innerHTML=`<button type="button" class="chip${!R.cats?' on':''}" data-rc="">${t('all')}</button>`+CATS.map(c=>`<button type="button" class="chip${R.cats&&R.cats.has(c.id)?' on':''}" data-rc="${esc(c.id)}" style="--c:${okColor(c.c)}"><i></i>${esc(cName(c))}</button>`).join('');
+ $('#rCats').innerHTML=`<button type="button" class="chip${!R.cats?' on':''}" data-rc="">${t('all')}</button>`+myGoals().map(x=>x.id).concat([GX]).map(id=>`<button type="button" class="chip${R.cats&&R.cats.has(id)?' on':''}" data-rc="${esc(id)}" style="--c:${goalCol(id)}"><i></i>${esc(goalLbl(id))}</button>`).join('');
  [...$('#rGroup').children].forEach(x=>x.classList.toggle('on',x.dataset.rg===R.group));
  $('#rHint').textContent=t(R.group==='cat'?'ord_cat':R.group==='goal'?'ord_goal':R.group==='task'?'ord_task':'ord_date');
  [...$('#rKind').children].forEach(x=>x.classList.toggle('on',x.dataset.rk===R.kind));$('#rKindHint').textContent=t(R.kind==='nums'?'rk_nums_h':'rk_full_h');
@@ -1268,8 +1304,8 @@ let ATT=[];
 function sections(list){
  const S=[];
  if(R.group==='cat'){for(const c of CATS.concat([catOf('')])){const its=list.filter(i=>catOf(i.cat).id===c.id);if(its.length)S.push({name:cName(c),dot:okColor(c.c),items:its})}}
- else if(R.group==='goal'){const gs=PROF.goals||[];gs.forEach((x,k)=>{const its=list.filter(i=>i.goal===x.id);if(its.length)S.push({name:(k+1)+'. '+tName(x)+(x.w!=null?' · '+x.w+'%':''),dot:'#3d6a49',items:its})});const rest=list.filter(i=>!gs.some(x=>x.id===i.goal));if(rest.length)S.push({name:t('rp_no_goal'),dot:'#9aa8a1',items:rest})}
- else if(R.group==='task'){const ts=PROF.tasks||[];ts.forEach((x,k)=>{const its=list.filter(i=>i.task===x.id);if(its.length)S.push({name:(k+1)+'. '+tName(x),dot:'#3d6a49',items:its})});const rest=list.filter(i=>!ts.some(x=>x.id===i.task));if(rest.length)S.push({name:t('rp_no_task'),dot:'#9aa8a1',items:rest})}
+ else if(R.group==='goal'){const gs=myGoals();gs.forEach((x,k)=>{const its=list.filter(i=>goalOf(i)===x.id);if(its.length)S.push({name:(k+1)+'. '+tName(x)+(x.w!=null?' · '+x.w+'%':''),dot:goalCol(x.id),items:its})});const rest=list.filter(i=>goalOf(i)===GX);if(rest.length)S.push({name:t('goal_extra'),dot:'#9aa8a1',items:rest})}
+ else if(R.group==='task'){const ts=myTasks();ts.forEach((x,k)=>{const its=list.filter(i=>taskOf(i)===x.id);if(its.length)S.push({name:(k+1)+'. '+tName(x),dot:'#3d6a49',items:its})});const rest=list.filter(i=>taskOf(i)===GX);if(rest.length)S.push({name:t('task_extra'),dot:'#9aa8a1',items:rest})}
  else{let cur=null;for(const i of list){const k=fMonth(i.date);if(!cur||cur.name!==k){cur={name:k,dot:'#3d6a49',items:[]};S.push(cur)}cur.items.push(i)}}
  return S;
 }
@@ -1281,18 +1317,19 @@ function reportBlocks(list){
  const ts=(P.tasks||[]).filter(x=>(x.t||'').trim());
  const gsR=(P.goals||[]).filter(x=>(x.t||'').trim());
  if(R.kind==='nums')return numsBlocks(list);
- if(R.goals&&gsR.length)B.push(H(`<div class="r-h">${t('rp_goals')}</div><div class="r-tasks r-goals">${gsR.map((x,k)=>`<div><span>${k+1}</span><p style="margin:0">${esc(tName(x))}${x.w!=null?` <b>${x.w}%</b>`:''}</p><em>${countLbl(list.filter(i=>i.goal===x.id).length)}</em></div>`).join('')}</div>`));
- if(R.goals&&ts.length)B.push(H(`<div class="r-h">${t('rp_tasks')}</div><div class="r-tasks">${ts.map((x,k)=>`<div><span>${k+1}</span><p style="margin:0">${esc(tName(x))}</p><em>${countLbl(list.filter(i=>i.task===x.id).length)}</em></div>`).join('')}</div>`));
- const used=CATS.concat([catOf('')]).map(c=>({c,n:list.filter(i=>catOf(i.cat).id===c.id).length})).filter(x=>x.n),mx=Math.max(1,...used.map(x=>x.n));
+ if(R.goals&&gsR.length)B.push(H(`<div class="r-h">${t('rp_goals')}</div><div class="r-tasks r-goals">${gsR.map((x,k)=>`<div><span>${k+1}</span><p style="margin:0">${esc(tName(x))}${x.w!=null?` <b>${x.w}%</b>`:''}</p><em>${countLbl(list.filter(i=>goalOf(i)===x.id).length)}</em></div>`).join('')}</div>`));
+ if(R.goals&&ts.length)B.push(H(`<div class="r-h">${t('rp_tasks')}</div><div class="r-tasks">${ts.map((x,k)=>`<div><span>${k+1}</span><p style="margin:0">${esc(tName(x))}</p><em>${countLbl(list.filter(i=>taskOf(i)===x.id).length)}</em></div>`).join('')}</div>`));
+ const used=myGoals().map(x=>x.id).concat([GX]).map(id=>({id,n:list.filter(i=>goalOf(i)===id).length})).filter(x=>x.n),mx=Math.max(1,...used.map(x=>x.n)),PS=planIn(a,b);
  const st=list.filter(i=>i.star).length,keys=list.filter(i=>TX(i,'impact')).sort((x,y)=>(y.star?1:0)-(x.star?1:0)).slice(0,5);
  if(list.length){
-  if(R.sum)B.push(H(`<div class="r-h">${t('rp_sum')}</div><div class="r-sum"><div class="r-big"><b>${list.length}</b><span>${nounLbl(list.length)}</span></div><div class="r-bars">${used.map(x=>`<div class="r-bar"><span>${esc(cName(x.c))}</span><div><i style="width:${Math.round(x.n/mx*100)}%;background:${okColor(x.c.c)}"></i></div><em>${x.n}</em></div>`).join('')}<div style="font-size:12px;color:#5f6f68;margin-top:6px">${st?`${t('rp_starred')}: ${st}  ·  `:''}${t('rp_att')}: ${ATT.length}</div></div></div>`));
+  if(R.sum)B.push(H(`<div class="r-h">${t('rp_sum')}</div><div class="r-sum"><div class="r-big"><b>${list.length}</b><span>${nounLbl(list.length)}</span></div><div class="r-bars">${used.map(x=>`<div class="r-bar"><span>${esc(goalLbl(x.id))}</span><div><i style="width:${Math.round(x.n/mx*100)}%;background:${goalCol(x.id)}"></i></div><em>${x.n}</em></div>`).join('')}<div style="font-size:12px;color:#5f6f68;margin-top:6px">${st?`${t('rp_starred')}: ${st}  ·  `:''}${t('rp_att')}: ${ATT.length}</div>${R.plan?`<div class="r-stat"><span><b>${list.length}</b>${t('rp_done_n')}</span><span><b>${PS.left.length}</b>${t('rp_left_n')}</span><span class="lt"><b>${PS.late.length}</b>${t('rp_late_n')}</span></div>`:''}</div></div>`));
+  if(R.plan&&(PS.late.length||PS.left.length))B.push(H(planTable(PS)));
   if(R.sum&&keys.length)B.push(H(`<div class="r-h">${t('rp_keys')}</div><div class="r-keys">${keys.map(i=>`<div><span>•</span><p><b>${esc(TX(i,'impact'))}</b> — ${esc(TX(i,'title'))}</p></div>`).join('')}</div>`));
- }else B.push(H(`<div class="r-empty">${t('rp_empty')}</div>`));
+ }else{B.push(H(`<div class="r-empty">${t('rp_empty')}</div>`));const PS0=planIn(a,b);if(R.plan&&(PS0.late.length||PS0.left.length))B.push(H(planTable(PS0)))}
  const shown=new Set();
  const card=f=>{const n=ref.get(f.id),px=R.appx&&isPdfF(f);return`<div class="r-fc"${px?` data-att="${n}"`:''}><span class="r-ext">${esc(extOf(f.name))}</span><div><b>${esc(bareName(f.name))}</b><small>${t('rp_att_n',n)} · ${fSize(f.size||0)} · ${t(px?'rp_appx_go':'rp_in_zip')}</small></div></div>`};
  const item=i=>{const fl=(i.fileIds||[]).map(id=>FILES.get(id)).filter(Boolean),im=R.photos?fl.filter(isImg).slice(0,4):[],cards=fl.filter(f=>!im.includes(f));im.forEach(f=>shown.add(f.id));
-  const tk=R.group!=='task'?taskName(i.task):'',gk=R.group!=='goal'?goalName(i.goal):'',nm=numTxt(i);
+  const tk=R.group!=='task'?taskLbl(taskOf(i)):'',gk=R.group!=='goal'?goalLbl(goalOf(i)):'',nm=numTxt(i);
   return H(`<div class="r-it"><div class="r-d">${esc(fItemDate(i))}<small>${t('rp_no_short')} ${fNo(i.no)}</small></div><div class="r-b"><div class="r-t">${i.star?'<span>★</span> ':''}${esc(TX(i,'title'))}</div>${gk?`<div class="r-tk">${t('rp_goal')}: ${esc(gk)}</div>`:''}${tk?`<div class="r-tk">${t('rp_task')}: ${esc(tk)}</div>`:''}${nm?`<div class="r-num">${esc(nm)}</div>`:''}${TX(i,'desc')?`<p>${esc(TX(i,'desc'))}</p>`:''}${R.impact&&TX(i,'impact')?`<div class="r-im">${t('rp_result')}: ${esc(TX(i,'impact'))}</div>`:''}${R.notes&&TX(i,'notes')?`<div class="r-nt">${t('rp_note')}: ${esc(TX(i,'notes'))}</div>`:''}${im.length?`<div class="r-ph">${im.map(f=>`<span class="r-phi"><img alt="" src="${urlOf(f.id)}"><b>${ref.get(f.id)}</b></span>`).join('')}</div>`:''}${cards.map(card).join('')}</div></div>`)};
  if(list.length){
   for(const sc of secs){B.push(H(`<div class="r-cat"><i style="background:${sc.dot}"></i>${esc(sc.name)}<small>${countLbl(sc.items.length)}</small></div>`,'keep'));sc.items.forEach(i=>B.push(item(i)))}
@@ -1305,29 +1342,33 @@ function reportBlocks(list){
 
 function numsData(list){const P=PROF,gs=(P.goals||[]).filter(x=>(x.t||'').trim()),ts=(P.tasks||[]).filter(x=>(x.t||'').trim()),n=list.length,pc=k=>n?Math.round(k/n*100)+'%':'—';
  const files=list.reduce((a,i)=>a+(i.fileIds||[]).filter(id=>FILES.has(id)).length,0),star=list.filter(i=>i.star).length,days=new Set(list.map(i=>i.date)).size;
- const byG=gs.map(x=>({name:tName(x),w:x.w,n:list.filter(i=>i.goal===x.id).length})),noG=list.filter(i=>!gs.some(x=>x.id===i.goal)).length;
- const byT=ts.map(x=>({name:tName(x),n:list.filter(i=>i.task===x.id).length})),noT=list.filter(i=>!ts.some(x=>x.id===i.task)).length;
+ const byG=gs.map(x=>({name:tName(x),w:x.w,n:list.filter(i=>goalOf(i)===x.id).length})),noG=list.filter(i=>goalOf(i)===GX).length;
+ const byT=ts.map(x=>({name:tName(x),n:list.filter(i=>taskOf(i)===x.id).length})),noT=list.filter(i=>taskOf(i)===GX).length;
  const mm=new Map();list.forEach(i=>{const k=i.date.slice(0,7);mm.set(k,(mm.get(k)||0)+1)});const byM=[...mm.keys()].sort().map(k=>({name:fMonth(k+'-01'),n:mm.get(k)}));
- return {n,pc,files,star,days,gs,ts,byG,noG,byT,noT,byM,gCov:byG.filter(x=>x.n).length,tCov:byT.filter(x=>x.n).length};}
+ const[a,b]=range(),PS=planIn(a,b);
+ return {n,pc,files,star,days,gs,ts,byG,noG,byT,noT,byM,gCov:byG.filter(x=>x.n).length,tCov:byT.filter(x=>x.n).length,left:PS.left.length,late:PS.late.length};}
 function numsBlocks(list){const[a,b]=range(),P=PROF,B=[],D=numsData(list);
  const info=[[t('rp_no'),P.no],[t('rp_mgr'),P.mgr],[t('rp_to'),R.addr],[t('rp_issued'),fDate(ymd(new Date()))]].filter(x=>(x[1]||'').trim());
  B.push(H(`<div class="r-head"><div class="r-kick">${t('rn_kick')}</div><div class="r-name">${esc(P.name||t('rp_name_ph'))}</div><div class="r-role">${esc([P.job,P.dept,P.org].filter(Boolean).join(' · ')||t('rp_role_ph'))}</div><div class="r-per">${esc(t('rp_per',fDate(a),fDate(b)))}</div></div><div class="r-info">${info.map(x=>`<div>${esc(x[0])}<b>${esc(x[1])}</b></div>`).join('')}</div>`));
- if(!D.n){B.push(H(`<div class="r-empty">${t('rp_empty')}</div>`));return B}
+ if(!D.n&&!(R.plan&&(D.left||D.late))){B.push(H(`<div class="r-empty">${t('rp_empty')}</div>`));return B}
  const kp=(l,v,s)=>`<div><span>${esc(l)}</span><b>${esc(String(v))}</b>${s?`<small>${esc(s)}</small>`:''}</div>`;
- B.push(H(`<div class="r-kp">${kp(t('rn_total'),D.n,'')}${kp(t('rn_star'),D.star,D.pc(D.star))}${kp(t('rn_files'),D.files,'')}${kp(t('rn_goals'),D.gs.length?t('rn_of',D.gCov,D.gs.length):t('rn_none'),'')}${kp(t('rn_tasks'),D.ts.length?t('rn_of',D.tCov,D.ts.length):t('rn_none'),'')}${kp(t('rn_days'),D.days,'')}</div>`));
+ B.push(H(`<div class="r-kp">${kp(t('rn_total'),D.n,'')}${kp(t('rn_star'),D.star,D.pc(D.star))}${kp(t('rn_files'),D.files,'')}${kp(t('rn_goals'),D.gs.length?t('rn_of',D.gCov,D.gs.length):t('rn_none'),'')}${kp(t('rn_tasks'),D.ts.length?t('rn_of',D.tCov,D.ts.length):t('rn_none'),'')}${kp(t('rn_days'),D.days,'')}${R.plan?kp(t('rn_left'),D.left,'')+kp(t('rn_late'),D.late,''):''}</div>`));
  const tb=(title,head,rows)=>H(`<div class="r-h">${esc(title)}</div><table class="r-tb"><thead><tr>${head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`);
  const bar=k=>`<td class="r-tbb"><i style="width:${D.n?Math.round(k/D.n*100):0}%"></i></td>`;
- if(D.byG.length||D.noG){const anyW=D.byG.some(x=>x.w!=null);B.push(tb(t('rn_byg'),[t('rp_goal')].concat(anyW?[t('rn_weight')]:[]).concat([t('rn_count'),t('rn_share'),'']),D.byG.map(x=>`<tr><td>${esc(x.name)}</td>${anyW?`<td class="n">${x.w!=null?x.w+'%':'—'}</td>`:''}<td class="n"><b>${x.n}</b></td><td class="n">${D.pc(x.n)}</td>${bar(x.n)}</tr>`).concat(D.noG?[`<tr class="mut"><td>${esc(t('rp_no_goal'))}</td>${anyW?'<td class="n">—</td>':''}<td class="n"><b>${D.noG}</b></td><td class="n">${D.pc(D.noG)}</td>${bar(D.noG)}</tr>`]:[])))}
- if(D.byT.length){B.push(tb(t('rn_byt'),[t('rp_task'),t('rn_count'),t('rn_share'),''],D.byT.map(x=>`<tr><td>${esc(x.name)}</td><td class="n"><b>${x.n}</b></td><td class="n">${D.pc(x.n)}</td>${bar(x.n)}</tr>`).concat(D.noT?[`<tr class="mut"><td>${esc(t('rp_no_task'))}</td><td class="n"><b>${D.noT}</b></td><td class="n">${D.pc(D.noT)}</td>${bar(D.noT)}</tr>`]:[])))}
+ if(D.byG.length||D.noG){const anyW=D.byG.some(x=>x.w!=null);B.push(tb(t('rn_byg'),[t('rp_goal')].concat(anyW?[t('rn_weight')]:[]).concat([t('rn_count'),t('rn_share'),'']),D.byG.map(x=>`<tr><td>${esc(x.name)}</td>${anyW?`<td class="n">${x.w!=null?x.w+'%':'—'}</td>`:''}<td class="n"><b>${x.n}</b></td><td class="n">${D.pc(x.n)}</td>${bar(x.n)}</tr>`).concat(D.noG?[`<tr class="mut"><td>${esc(t('goal_extra'))}</td>${anyW?'<td class="n">—</td>':''}<td class="n"><b>${D.noG}</b></td><td class="n">${D.pc(D.noG)}</td>${bar(D.noG)}</tr>`]:[])))}
+ if(D.byT.length){B.push(tb(t('rn_byt'),[t('rp_task'),t('rn_count'),t('rn_share'),''],D.byT.map(x=>`<tr><td>${esc(x.name)}</td><td class="n"><b>${x.n}</b></td><td class="n">${D.pc(x.n)}</td>${bar(x.n)}</tr>`).concat(D.noT?[`<tr class="mut"><td>${esc(t('task_extra'))}</td><td class="n"><b>${D.noT}</b></td><td class="n">${D.pc(D.noT)}</td>${bar(D.noT)}</tr>`]:[])))}
  B.push(tb(t('rn_bym'),[t('rn_month'),t('rn_count'),''],D.byM.map(x=>`<tr><td>${esc(x.name)}</td><td class="n"><b>${x.n}</b></td>${bar(x.n)}</tr>`)));
  B.push(H(`${R.sig?`<div class="r-sig"><div><span>${t('rp_sig1')}</span><i></i><small>${esc(P.name||'')}</small></div><div><span>${t('rp_sig2')}</span><i></i><small>${esc(P.mgr||'')}</small></div></div>`:''}<div class="r-src">${t('rp_src')}</div>`));
  return B;}
 function numsText(list,Ls){const D=numsData(list);Ls[0]=t('rn_kick');
- Ls.push(t('rn_star')+': '+D.star,t('rn_files')+': '+D.files,t('rn_days')+': '+D.days);
- if(D.gs.length){Ls.push('',t('rn_byg')+':');D.byG.forEach(x=>Ls.push('  - '+x.name+(x.w!=null?' ('+x.w+'%)':'')+': '+x.n+' · '+D.pc(x.n)));if(D.noG)Ls.push('  - '+t('rp_no_goal')+': '+D.noG)}
- if(D.ts.length){Ls.push('',t('rn_byt')+':');D.byT.forEach(x=>Ls.push('  - '+x.name+': '+x.n+' · '+D.pc(x.n)));if(D.noT)Ls.push('  - '+t('rp_no_task')+': '+D.noT)}
+ Ls.push(t('rn_star')+': '+D.star,t('rn_files')+': '+D.files,t('rn_days')+': '+D.days);if(R.plan)Ls.push(t('rn_left')+': '+D.left,t('rn_late')+': '+D.late);
+ if(D.gs.length){Ls.push('',t('rn_byg')+':');D.byG.forEach(x=>Ls.push('  - '+x.name+(x.w!=null?' ('+x.w+'%)':'')+': '+x.n+' · '+D.pc(x.n)));if(D.noG)Ls.push('  - '+t('goal_extra')+': '+D.noG)}
+ if(D.ts.length){Ls.push('',t('rn_byt')+':');D.byT.forEach(x=>Ls.push('  - '+x.name+': '+x.n+' · '+D.pc(x.n)));if(D.noT)Ls.push('  - '+t('task_extra')+': '+D.noT)}
  if(D.byM.length){Ls.push('',t('rn_bym')+':');D.byM.forEach(x=>Ls.push('  - '+x.name+': '+x.n))}
  return Ls.join('\n');}
+
+function planTable(PS){const rows=PS.late.concat(PS.left);return `<div class="r-h">${t('rp_plan_h')}</div><table class="r-tb"><thead><tr><th>${t('rp_no_short')}</th><th>${t('rp_plan_w')}</th><th>${t('rp_goal')}</th><th>${t('rp_due')}</th><th>${t('rp_state')}</th></tr></thead><tbody>${rows.map(i=>`<tr${isLate(i)?' class="late"':''}><td class="n">${fNo(i.no)}</td><td>${esc(TX(i,'title'))}</td><td>${esc(goalLbl(goalOf(i)))}</td><td class="n">${esc(fDate(i.date))}</td><td>${esc(isLate(i)?t('pl_late'):t('rp_left_1'))}</td></tr>`).join('')}</tbody></table>`}
+function planText(Ls,a,b){if(!R.plan)return;const PS=planIn(a,b),rows=PS.late.concat(PS.left);if(!rows.length)return;Ls.push('');Ls.push('▪ '+t('rp_plan_h')+' ('+rows.length+')');rows.forEach(i=>Ls.push('• ['+fNo(i.no)+'] '+TX(i,'title')+' — '+(isLate(i)?t('pl_late')+' · '+t('pl_was',fDate(i.date)):t('pl_due',fDate(i.date)))))}
 let PAGES=[];
 function buildReport(){
  const list=selected(),host=$('#paperHost');host.innerHTML='';PAGES=[];let inn;
@@ -1350,12 +1391,13 @@ let rT;const rebuild=()=>{clearTimeout(rT);rT=setTimeout(()=>{if(!$('#v-report')
 function reportText(){
  const list=selected(),[a,b]=range(),P=PROF,Ls=[],sep=L()==='ar'?'، ':', ';
  Ls.push(t('rp_kick'));[['tx_name',P.name],['tx_job',P.job],['tx_dept',P.dept],['tx_org',P.org],['rp_no',P.no],['rp_mgr',P.mgr],['rp_to',R.addr]].forEach(([k,v])=>{if((v||'').trim())Ls.push(t(k)+': '+v)});
- Ls.push(t('tx_period')+': '+t('rp_per',fDate(a),fDate(b)));Ls.push(t('tx_count')+': '+list.length);
+ Ls.push(t('tx_period')+': '+t('rp_per',fDate(a),fDate(b)));Ls.push(t('tx_count')+': '+list.length);if(R.plan){const PS=planIn(a,b);Ls.push(t('rp_status')+': '+list.length+' '+t('rp_done_n')+' · '+PS.left.length+' '+t('rp_left_n')+' · '+PS.late.length+' '+t('rp_late_n'))}
  if(R.kind==='nums')return numsText(list,Ls);
  const gT=(P.goals||[]).filter(x=>(x.t||'').trim());if(R.goals&&gT.length){Ls.push('');Ls.push(t('rp_goals')+':');gT.forEach((x,k)=>Ls.push('  '+(k+1)+'. '+tName(x)+(x.w!=null?' ('+x.w+'%)':'')))}
  const ts=(P.tasks||[]).filter(x=>(x.t||'').trim());if(R.goals&&ts.length){Ls.push('');Ls.push(t('rp_tasks')+':');ts.forEach((x,k)=>Ls.push('  '+(k+1)+'. '+tName(x)))}
- const one=i=>{Ls.push('');Ls.push('• ['+fNo(i.no)+'] '+(i.star?'★ ':'')+TX(i,'title')+' ('+fItemDate(i)+')');if(R.group!=='goal'&&goalName(i.goal))Ls.push('  '+t('rp_goal')+': '+goalName(i.goal));if(numTxt(i))Ls.push('  '+numTxt(i));if(R.group!=='task'&&taskName(i.task))Ls.push('  '+t('rp_task')+': '+taskName(i.task));if(TX(i,'desc'))Ls.push('  '+TX(i,'desc'));if(R.impact&&TX(i,'impact'))Ls.push('  '+t('rp_result')+': '+TX(i,'impact'));if(R.notes&&TX(i,'notes'))Ls.push('  '+t('rp_note')+': '+TX(i,'notes'));const fl=(i.fileIds||[]).map(id=>FILES.get(id)).filter(Boolean);if(fl.length)Ls.push('  '+t('rp_files')+': '+fl.map(f=>f.name).join(sep))};
+ const one=i=>{Ls.push('');Ls.push('• ['+fNo(i.no)+'] '+(i.star?'★ ':'')+TX(i,'title')+' ('+fItemDate(i)+')');if(R.group!=='goal')Ls.push('  '+t('rp_goal')+': '+goalLbl(goalOf(i)));if(numTxt(i))Ls.push('  '+numTxt(i));if(R.group!=='task')Ls.push('  '+t('rp_task')+': '+taskLbl(taskOf(i)));if(TX(i,'desc'))Ls.push('  '+TX(i,'desc'));if(R.impact&&TX(i,'impact'))Ls.push('  '+t('rp_result')+': '+TX(i,'impact'));if(R.notes&&TX(i,'notes'))Ls.push('  '+t('rp_note')+': '+TX(i,'notes'));const fl=(i.fileIds||[]).map(id=>FILES.get(id)).filter(Boolean);if(fl.length)Ls.push('  '+t('rp_files')+': '+fl.map(f=>f.name).join(sep))};
  for(const sc of sections(list)){if(R.group!=='date'){Ls.push('');Ls.push('▪ '+sc.name+' ('+sc.items.length+')')}sc.items.forEach(one)}
+ planText(Ls,a,b);
  return Ls.join('\n');
 }
 const LIB_SRC={h2c:'lib:h2c',jspdf:'lib:jspdf',pdflib:'lib:pdflib',jszip:'lib:jszip'};
@@ -1405,8 +1447,8 @@ function renderProfile(){
  const box=$('#pBox'),ini=((PROF.name||'?').trim()[0]||'?');
  if(!PEDIT){const first=ITEMS.map(i=>i.date).sort()[0],ts=PROF.tasks||[],gs=PROF.goals||[],gw=gs.reduce((a,x)=>a+(x.w||0),0);
   box.innerHTML=`<div class="card"><div class="who"><div class="av">${esc(ini)}</div><div><h2>${esc(PROF.name||'—')}</h2><p>${esc(PROF.job||'')}</p></div></div>${PF.map(([k,l])=>`<div class="kv"><span>${t(l)}</span><b>${esc(PROF[k]||'—')}</b></div>`).join('')}</div>
-  <h3 class="sec">${t('p_goals')}</h3><div class="card">${gs.length?`<ol class="tasks goals">${gs.map(x=>`<li>${esc(tName(x))}${x.w!=null?` <b class="gw">${x.w}%</b>`:''}<small>${countLbl(ITEMS.filter(i=>i.goal===x.id).length)}</small></li>`).join('')}</ol>${gw!==100&&gs.some(x=>x.w!=null)?`<p class="hint">${t('p_goal_sum',gw)}</p>`:''}`:`<p class="mut">${t('p_goals_none')}</p>`}</div>
-  <h3 class="sec">${t('p_tasks')}</h3><div class="card">${ts.length?`<ol class="tasks">${ts.map(x=>`<li>${esc(tName(x))}<small>${countLbl(ITEMS.filter(i=>i.task===x.id).length)}</small></li>`).join('')}</ol>`:`<p class="mut">${t('p_tasks_none')}</p>`}</div>
+  <h3 class="sec">${t('p_goals')}</h3><div class="card">${gs.length?`<ol class="tasks goals">${gs.map(x=>`<li>${esc(tName(x))}${x.w!=null?` <b class="gw">${x.w}%</b>`:''}<small>${countLbl(DONE().filter(i=>goalOf(i)===x.id).length)}</small></li>`).join('')}</ol>${gw!==100&&gs.some(x=>x.w!=null)?`<p class="hint">${t('p_goal_sum',gw)}</p>`:''}`:`<p class="mut">${t('p_goals_none')}</p>`}</div>
+  <h3 class="sec">${t('p_tasks')}</h3><div class="card">${ts.length?`<ol class="tasks">${ts.map(x=>`<li>${esc(tName(x))}<small>${countLbl(DONE().filter(i=>taskOf(i)===x.id).length)}</small></li>`).join('')}</ol>`:`<p class="mut">${t('p_tasks_none')}</p>`}</div>
   <button class="btn pri big" type="button" id="pEdit">${IC.edit}${t('p_edit')}</button>
   <div class="card" style="margin-top:16px"><div class="kv"><span>${t('p_total')}</span><b>${ITEMS.length}</b></div><div class="kv"><span>${t('p_starred')}</span><b>${ITEMS.filter(i=>i.star).length}</b></div><div class="kv"><span>${t('p_since')}</span><b>${first?esc(fDate(first)):'—'}</b></div></div>`}
  else{box.innerHTML=`<div class="card">${PF.map(([k,l])=>`<label class="fl" for="pf_${k}">${t(l)}</label><input class="in" id="pf_${k}" maxlength="80" value="${esc(PROF[k]||'')}"${k==='no'?' inputmode="numeric"':''}${k==='name'?' autocomplete="name"':''}>`).join('')}</div>
@@ -1510,7 +1552,7 @@ function renderSettings(){
   <label class="tg"><span>${t('n_month')}</span><input type="checkbox" class="sw" id="nMonth"${r.month?' checked':''}></label>
   <label class="tg" style="border:0"><span>${t('n_backup')}</span><input type="checkbox" class="sw" id="nBk"${r.backup?' checked':''}></label>
   <p class="mut sm">${t('n_hint')}</p></div>
- <h3 class="sec">${t('s_cats')}</h3><div class="card"><div>${CATS.map(c=>`<div class="crow" style="--c:${okColor(c.c)}"><i></i><span>${esc(cName(c))}</span><small>${cc(c.id)}</small><button class="ib del" type="button" data-delcat="${esc(c.id)}" aria-label="${t('del_cat')}">${IC.x}</button></div>`).join('')}</div><div class="addrow"><input id="pNewCat" class="in" maxlength="40" placeholder="${t('new_cat2')}"><button class="btn" id="pAddCat" type="button">${t('add_btn')}</button></div></div>
+ <h3 class="sec">${t('s_goals')}</h3><div class="card"><p class="mut">${t('s_goals_p')}</p><div class="btns"><button class="btn" type="button" data-act="profile">${t('go_profile')}</button></div></div>
  
  <h3 class="sec">${t('s_data')}</h3><div class="card"><p class="mut">${t(DB.db?'s_store':'s_store_na')}</p><div class="btns"><button class="btn" id="bExp" type="button">${t('exp')}</button><label class="btn" for="inImp">${t('imp')}</label></div><div class="btns"><button class="btn" id="bDemo" type="button">${t('load_demo')}</button></div><div class="btns">${ITEMS.some(i=>i.sample)?`<button class="btn" id="bSamples" type="button">${t('del_samples')}</button>`:''}<button class="btn danger" id="bWipe" type="button">${t('wipe')}</button></div></div>
  <p class="ver" data-act="ver">${t('ver')}</p>
@@ -1526,15 +1568,16 @@ async function exportBackup(btn){if(btn)btn.disabled=true;try{const files=[];for
 /* ---------- notifications (in-app in this trial) ---------- */
 function notifs(){
  const out=[],now=new Date(),td=ymd(now),r=SET.rem,read=SET.read||[];
- if(r.on&&(!r.work||now.getDay()<=4)){const[h,m]=String(r.time||'14:00').split(':').map(Number);if(now.getHours()*60+now.getMinutes()>=h*60+(m||0)&&!ITEMS.some(i=>ovl(i,td,td)))out.push({k:'today-'+td,txt:t('n_today'),act:'add'})}
- const last=ITEMS.reduce((x,i)=>endOf(i)>x&&endOf(i)<=td?endOf(i):x,'');
+ if(r.on&&(!r.work||now.getDay()<=4)){const[h,m]=String(r.time||'14:00').split(':').map(Number);if(now.getHours()*60+now.getMinutes()>=h*60+(m||0)&&!DONE().some(i=>ovl(i,td,td)))out.push({k:'today-'+td,txt:t('n_today'),act:'add'})}
+ ITEMS.filter(isPlan).sort((x,y)=>x.date.localeCompare(y.date)).forEach(i=>{if(i.date<td)out.push({k:'late-'+i.id+'-'+i.date,txt:t('n_late',TX(i,'title'),fDate(i.date)),act:'view',id:i.id});else if(i.remind!=null&&ymd(addDays(pd(i.date),-i.remind))<=td)out.push({k:'plan-'+i.id+'-'+i.date+'-'+i.remind,txt:t('n_plan',TX(i,'title'),i.date===td?t('pl_today_s'):fDate(i.date)),act:'view',id:i.id})});
+ const last=DONE().reduce((x,i)=>endOf(i)>x&&endOf(i)<=td?endOf(i):x,'');
  if(last){const gap=Math.round((pd(td)-pd(last))/864e5);if(gap>=3)out.push({k:'gap-'+last,txt:t('n_gap',gap),act:'add'})}
  if(r.month){const ld=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();if(now.getDate()>=ld-2)out.push({k:'month-'+td.slice(0,7),txt:t('n_month_end'),act:'report'})}
  if(r.backup&&ITEMS.length>=5){const lb=SET.lastBackup||0;if(Date.now()-lb>30*864e5)out.push({k:'bk-'+(lb?td.slice(0,7):'never'),txt:t(lb?'n_bk':'n_bk0'),act:'backup'})}
  return out.map(n=>({...n,read:read.includes(n.k)}));
 }
 function updateBell(){const n=notifs().filter(x=>!x.read).length,b=$('#bellBdg');b.textContent=n;b.hidden=!n}
-function renderBell(){const N=notifs();$('#bellBody').innerHTML=N.length?N.map(n=>`<div class="nt${n.read?' rd':''}"><span class="ndot"></span><div><p>${esc(n.txt)}</p><button class="btn sm${n.read?'':' pri'}" type="button" data-nact="${n.act}" data-nk="${esc(n.k)}">${t('act_'+n.act)}</button></div></div>`).join(''):`<div class="empty"><b>${t('b_none')}</b></div>`}
+function renderBell(){const N=notifs();$('#bellBody').innerHTML=N.length?N.map(n=>`<div class="nt${n.read?' rd':''}"><span class="ndot"></span><div><p>${esc(n.txt)}</p><button class="btn sm${n.read?'':' pri'}" type="button" data-nact="${n.act}" data-nk="${esc(n.k)}" data-nid="${esc(n.id||'')}">${t('act_'+n.act)}</button></div></div>`).join(''):`<div class="empty"><b>${t('b_none')}</b></div>`}
 async function markRead(keys){SET.read=[...new Set((SET.read||[]).concat(keys))].slice(-60);await saveSet();updateBell()}
 
 /* ---------- sign-in ---------- */
@@ -1601,6 +1644,8 @@ window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
 document.addEventListener('submit',e=>{if(e.target.id==='auForm'){e.preventDefault();submitAuth()}});
 
 /* ---------- ميزان الأداء (merged app): date filter and account type ---------- */
+Object.assign(T.ar,{goal_extra:'هدف إضافي',task_extra:'مهمة إضافية',pick_goal:'اختر الهدف',pick_task:'اختر المهمة',err_goal:'اختر الهدف المرتبط بالإنجاز',err_task:'اختر المهمة المرتبط بها الإنجاز',r_cats:'الأهداف',rp_no_goal:'هدف إضافي',rp_no_task:'مهمة إضافية',f_status:'الحالة',st_done:'تم إنجازه',st_plan:'مخطط له',f_due:'موعد الإنجاز',f_remind:'التذكير',rm_none:'بدون تذكير',rm_0:'يوم الموعد',rm_1:'قبله بيوم',rm_3:'قبله بثلاثة أيام',rm_7:'قبله بأسبوع',rm_hint:'يظهر التذكير عند الجرس 🔔، ويصير «متأخر» إذا فات موعده.',pl_title:'أعمال مخطط لها',pl_late:'متأخر',pl_late_n:'{0} متأخر',pl_left:'باقي {0}',pl_today:'موعده اليوم',pl_today_s:'اليوم',pl_due:'موعده {0}',pl_was:'كان موعده {0}',pl_was_due:'كان موعده',pl_done_btn:'✓ تم الإنجاز',pl_done_ok:'أحسنت! صار ضمن إنجازاتك',pl_chip:'المخطط لها',pl_all:'عرض الكل ({0})',n_plan:'تذكير: «{0}» موعده {1}',n_late:'متأخر: «{0}» كان موعده {1}',act_view:'فتح',r_plan:'الأعمال المتبقية والمتأخرة',rp_status:'حالة الأعمال',rp_done_n:'منجزة',rp_left_n:'متبقية',rp_late_n:'متأخرة',rp_left_1:'متبقٍ',rp_plan_h:'الأعمال المتبقية والمتأخرة',rp_plan_w:'العمل',rp_due:'الموعد',rp_state:'الحالة',rn_left:'أعمال متبقية',rn_late:'أعمال متأخرة',s_goals:'الأهداف والمهام',s_goals_p:'الأهداف حلّت محل التصنيفات: كل إنجاز يرتبط بهدف من أهدافك وبمهمة من مهامك. تضيف الأهداف والمهام وأوزانها من «ملفي».',go_profile:'فتح «ملفي»'});
+Object.assign(T.en,{goal_extra:'Extra goal',task_extra:'Extra task',pick_goal:'Choose a goal',pick_task:'Choose a task',err_goal:'Choose the goal for this achievement',err_task:'Choose the task for this achievement',r_cats:'Goals',rp_no_goal:'Extra goal',rp_no_task:'Extra task',f_status:'Status',st_done:'Done',st_plan:'Planned',f_due:'Due date',f_remind:'Reminder',rm_none:'No reminder',rm_0:'On the day',rm_1:'A day before',rm_3:'Three days before',rm_7:'A week before',rm_hint:'The reminder shows under the bell 🔔, and it turns “Late” once the date passes.',pl_title:'Planned work',pl_late:'Late',pl_late_n:'{0} late',pl_left:'{0} left',pl_today:'Due today',pl_today_s:'today',pl_due:'Due {0}',pl_was:'Was due {0}',pl_was_due:'Was due',pl_done_btn:'✓ Mark as done',pl_done_ok:'Well done — it is now an achievement',pl_chip:'Planned',pl_all:'Show all ({0})',n_plan:'Reminder: “{0}” is due {1}',n_late:'Late: “{0}” was due {1}',act_view:'Open',r_plan:'Remaining and late work',rp_status:'Work status',rp_done_n:'done',rp_left_n:'remaining',rp_late_n:'late',rp_left_1:'Remaining',rp_plan_h:'Remaining and late work',rp_plan_w:'Work',rp_due:'Due',rp_state:'Status',rn_left:'Remaining work',rn_late:'Late work',s_goals:'Goals and tasks',s_goals_p:'Goals replace categories: each achievement links to one of your goals and one of your tasks. Add goals, tasks and weights in My profile.',go_profile:'Open My profile'});
 Object.assign(T.ar,{d_btn:'📅 البحث بالتاريخ',d_from:'من تاريخ',d_to:'إلى تاريخ',d_clear:'مسح',d_on:'📅 {0}',role_title:'نوع الحساب',r_now:'أنت في حساب الموظف (إنجازاتك).',r_change:'تغيير نوع الحساب'});
 Object.assign(T.en,{d_btn:'📅 Search by date',d_from:'From',d_to:'To',d_clear:'Clear',d_on:'📅 {0}',role_title:'Account type',r_now:'You are in the employee account (your achievements).',r_change:'Change account type'});
 function dateLbl(){const b=document.getElementById('dTgl');if(!b)return;const on=!!(HF.from||HF.to);b.classList.toggle('on',on);
@@ -1638,10 +1683,13 @@ document.addEventListener('click',async e=>{
  if(act==='demo'||el.id==='bDemo')return loadDemo(el);
  if(act==='profile'){if(!$('#shEdit').hidden)return;return go('profile')}
  if(act==='unsample'||el.id==='bSamples'){if(await ask(t('samples_q'),t('del_samples'),true)){await removeItems(i=>i.sample);await unseedProfile();renderAll();toast(t('samples_done'))}return}
- if(d.id&&el.classList.contains('it'))return openView(d.id);
+ if(d.id&&(el.classList.contains('it')||el.classList.contains('plr')))return openView(d.id);
+ if(d.st){setStatus(d.st);dirty=true;return}
+ if(act==='planDone'){const i=ITEMS.find(x=>x.id===VID);if(!i)return;const td=ymd(new Date());i.due=i.date;delete i.status;delete i.remind;i.date=td;i.dateTo='';i.updated=Date.now();await DB.put('items',i);sortItems();renderAll();renderView();toast(t('pl_done_ok'));return}
  if(d.gv){SET.group=d.gv;LIMIT=60;await saveSet();return renderHome()}
- if(d.fstar){HF.star=!HF.star;HF.c='';LIMIT=60;return renderHome()}
- if(d.fc!==undefined){HF.c=HF.c===d.fc?'':d.fc;HF.star=false;LIMIT=60;return renderHome()}
+ if(d.fstar){HF.star=!HF.star;HF.c='';HF.plan=false;LIMIT=60;return renderHome()}
+ if(d.fplan){HF.plan=!HF.plan;HF.c='';HF.star=false;LIMIT=60;window.scrollTo(0,0);return renderHome()}
+ if(d.fc!==undefined){HF.c=HF.c===d.fc?'':d.fc;HF.star=false;HF.plan=false;LIMIT=60;return renderHome()}
  if(d.m){if(d.m===DR.mode)return;if(d.m==='range'){const a=$('#fDate').value||ymd(new Date());$('#fFrom').value=a;if(!$('#fTo').value||$('#fTo').value<=a)$('#fTo').value=ymd(addDays(pd(a),1))}else $('#fDate').value=$('#fFrom').value||ymd(new Date());setMode(d.m);dirty=true;return}
  if(d.quick!==undefined){$('#fDate').value=ymd(addDays(new Date(),-Number(d.quick)));dirty=true;return}
  if(d.cat){if(d.cat==='+'){$('#newCat').hidden=!$('#newCat').hidden;if(!$('#newCat').hidden)$('#ncName').focus();return}DR.cat=d.cat;dirty=true;return renderCatPick()}
@@ -1659,7 +1707,8 @@ document.addEventListener('click',async e=>{
  if(d.nact){await markRead([d.nk]);$('#shBell').hidden=true;lock();
   if(d.nact==='add'){go('home');return openEdit(null)}
   if(d.nact==='report'){const n=new Date();R.from=ymd(new Date(n.getFullYear(),n.getMonth(),1));R.to=ymd(n);return go('report')}
-  if(d.nact==='backup')return exportBackup();return}
+  if(d.nact==='backup')return exportBackup();
+  if(d.nact==='view'){go('home');if(ITEMS.some(x=>x.id===d.nid))openView(d.nid);return}return}
  switch(el.id){
   case 'fab':return openEdit(null);
   case 'scanBtn':return openScan();
@@ -1725,7 +1774,7 @@ document.addEventListener('change',async e=>{
  if(x.id==='inImg'||x.id==='inDoc'||x.id==='inCam'){const fs=[...x.files];x.value='';if(fs.length)await addFiles(fs);return}
  if(x.id==='scCam'||x.id==='scGal'){const f=x.files[0];x.value='';if(!f)return;try{const src=await scLoad(f);scEdit({src,rot:0,flt:'doc',m:.04})}catch(err){toast(t('sc_fail'))}return}
  if(x.id==='rFrom'||x.id==='rTo'){R.from=$('#rFrom').value;R.to=$('#rTo').value;return rebuild()}
- if(['rStar','rNotes','rPhotos','rAppx','rGoals','rSum','rImpact','rSig'].includes(x.id)){R.star=$('#rStar').checked;R.notes=$('#rNotes').checked;R.photos=$('#rPhotos').checked;R.appx=$('#rAppx').checked;R.goals=$('#rGoals').checked;R.sum=$('#rSum').checked;R.impact=$('#rImpact').checked;R.sig=$('#rSig').checked;return buildReport()}
+ if(['rStar','rNotes','rPhotos','rAppx','rGoals','rSum','rImpact','rSig','rPlan'].includes(x.id)){R.plan=$('#rPlan').checked;R.star=$('#rStar').checked;R.notes=$('#rNotes').checked;R.photos=$('#rPhotos').checked;R.appx=$('#rAppx').checked;R.goals=$('#rGoals').checked;R.sum=$('#rSum').checked;R.impact=$('#rImpact').checked;R.sig=$('#rSig').checked;return buildReport()}
  if(['nOn','nWork','nMonth','nBk','nTime'].includes(x.id)){SET.rem={on:$('#nOn').checked,time:$('#nTime').value||'14:00',work:$('#nWork').checked,month:$('#nMonth').checked,backup:$('#nBk').checked};$('#nTime').disabled=!SET.rem.on;await saveSet();updateBell();return}
  if(x.id==='inImp'){const f=x.files[0];x.value='';if(!f)return;
   try{const j=JSON.parse(await f.text());if(!j||j.app!=='injazi'||!Array.isArray(j.items))throw 0;
