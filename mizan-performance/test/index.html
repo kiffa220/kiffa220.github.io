@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ميزان الأداء</title>
+<meta name="theme-color" content="#EEF3EB">
+<!--HEAD-->
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ميزان الأداء">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-180.png">
+<script>
+// Remembers the last account type. index.html?pick=1 always shows the choice.
+(function () {
+  try {
+    var pick = /[?&]pick=1/.test(location.search);
+    var role = localStorage.getItem('mp-role');
+    if (!pick && (role === 'manager' || role === 'employee')) location.replace(role + '.html');
+  } catch (e) {}
+})();
+</script>
+<style>
+:root{color-scheme:light dark;--bg:#EEF3EB;--card:#fff;--ink:#17271D;--mute:#56685C;--line:#DCE6D7;--g:#3D6A49;--gd:#BAD6AE;--soft:#DCEBD5}
+@media (prefers-color-scheme:dark){:root{--bg:#0E1511;--card:#16211A;--ink:#E3EDE0;--mute:#A0B4A4;--line:#26352C;--g:#9CCAA4;--gd:#22392A;--soft:#22392A}}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;-webkit-tap-highlight-color:transparent}
+main{max-width:520px;margin:0 auto;padding:calc(36px + env(safe-area-inset-top,0px)) 20px calc(28px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:18px;min-height:100vh}
+.logo{width:76px;height:76px;border-radius:22px;background:linear-gradient(160deg,#D3E6CA,#BAD6AE 55%,#A3C995);display:grid;place-items:center;box-shadow:0 10px 26px -14px rgba(23,48,31,.5)}
+.logo svg{width:44px;height:44px}
+h1{margin:6px 0 0;font-size:28px;line-height:1.25}
+.sub{margin:0;color:var(--mute)}
+.q{margin:14px 0 0;font-weight:600;font-size:17px}
+.role{display:flex;align-items:center;gap:14px;width:100%;padding:18px;border-radius:20px;border:1.5px solid var(--line);background:var(--card);color:inherit;font:inherit;text-align:start;cursor:pointer;box-shadow:0 1px 2px rgba(23,48,31,.05)}
+.role:active{transform:scale(.99)}
+.role .ic{width:54px;height:54px;border-radius:16px;background:var(--soft);color:var(--g);display:grid;place-items:center;flex:none}
+.role .ic svg{width:28px;height:28px}
+.role b{display:block;font-size:19px}
+.role span.d{display:block;color:var(--mute);font-size:14px;line-height:1.55;margin-top:2px}
+.role .en{display:block;color:var(--mute);font-size:12.5px;margin-top:4px;direction:ltr;text-align:right}
+.role .go{margin-inline-start:auto;color:var(--mute);flex:none}
+.note{margin-top:auto;color:var(--mute);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<main>
+  <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#2C5236" stroke-width="2.2" stroke-linejoin="round"><path d="M4 20V13h5.3V20M9.3 20V5h5.4V20M14.7 20V10H20V20M3 20h18"/></svg></div>
+  <div>
+    <h1>ميزان الأداء</h1>
+    <p class="sub">إنجازات الموظف وتقييم المدير في تطبيق واحد</p>
+  </div>
+  <p class="q">كيف بتستخدم التطبيق؟</p>
+  <button class="role" type="button" data-role="employee">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>
+    <span><b>موظف</b><span class="d">سجّل إنجازاتك يوماً بيوم، وطلّع تقريرك متى ما احتجته.</span><span class="en">Employee · log your achievements</span></span>
+    <svg class="go" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 6l-6 6 6 6"/></svg>
+  </button>
+  <button class="role" type="button" data-role="manager">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.6"/><path d="M3 20c1-3.4 3.4-5.2 6-5.2s5 1.8 6 5.2M15 15.2c2.6-.3 4.8 1.2 6 4.8"/></svg></span>
+    <span><b>مدير</b><span class="d">قيّم فريقك على أهداف موزونة، وطلّع تقارير عادلة لنهاية السنة.</span><span class="en">Manager · rate your team</span></span>
+    <svg class="go" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 6l-6 6 6 6"/></svg>
+  </button>
+  <p class="note">تقدر تغيّر نوع الحساب بعدين من الإعدادات. بياناتك محفوظة في جهازك فقط.</p>
+</main>
+<script>
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-role]');
+  if (!b) return;
+  var role = b.getAttribute('data-role');
+  try { localStorage.setItem('mp-role', role); } catch (err) {}
+  if (window.ReactNativeWebView) { window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'role', role: role })); return; }
+  location.href = role + '.html';
+});
+</script>
+</body>
+</html>
