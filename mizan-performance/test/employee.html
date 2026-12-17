@@ -427,15 +427,24 @@ textarea.in{resize:vertical;line-height:1.6}
     <div class="card">
       <span class="fl" data-t="r_period"></span>
       <div class="row2"><div><label class="fl" for="rFrom" style="margin-top:0" data-t="from"></label><input type="date" id="rFrom" class="in"></div><div><label class="fl" for="rTo" style="margin-top:0" data-t="to"></label><input type="date" id="rTo" class="in"></div></div>
+      <span class="fl" data-t="r_kind"></span>
+      <div class="seg" id="rKind"><button type="button" data-rk="full" data-t="rk_full"></button><button type="button" data-rk="nums" data-t="rk_nums"></button></div>
+      <p class="hint" id="rKindHint"></p>
       <span class="fl" data-t="r_cats"></span>
       <div class="chips" id="rCats"></div>
-      <span class="fl" data-t="r_order"></span>
+      <div id="rFullOpts"><span class="fl" data-t="r_order"></span>
       <div class="seg" id="rGroup"><button type="button" data-rg="cat" data-t="by_cat"></button><button type="button" data-rg="date" data-t="by_date"></button><button type="button" data-rg="goal" data-t="by_goal"></button><button type="button" data-rg="task" data-t="by_task"></button></div>
       <p class="hint" id="rHint"></p>
       <label class="tg" style="margin-top:8px"><span data-t="r_star"></span><input type="checkbox" class="sw" id="rStar"></label>
       <label class="tg"><span data-t="r_notes"></span><input type="checkbox" class="sw" id="rNotes" checked></label>
       <label class="tg"><span data-t="r_photos"></span><input type="checkbox" class="sw" id="rPhotos" checked></label>
       <label class="tg"><span data-t="r_appx"></span><input type="checkbox" class="sw" id="rAppx" checked></label>
+      <span class="fl" data-t="r_show"></span>
+      <label class="tg"><span data-t="r_goalsec"></span><input type="checkbox" class="sw" id="rGoals" checked></label>
+      <label class="tg"><span data-t="r_sumsec"></span><input type="checkbox" class="sw" id="rSum" checked></label>
+      <label class="tg"><span data-t="r_impact"></span><input type="checkbox" class="sw" id="rImpact" checked></label>
+      </div>
+      <label class="tg"><span data-t="r_sig"></span><input type="checkbox" class="sw" id="rSig" checked></label>
       <label class="fl" for="rAddr"><span data-t="r_addr"></span> <small data-t="optional"></small></label>
       <input id="rAddr" class="in" maxlength="80" data-tp="r_addr_ph" autocomplete="off">
     </div>
@@ -452,6 +461,14 @@ textarea.in{resize:vertical;line-height:1.6}
 </section>
 
 <style>
+.r-kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 2px}
+.r-kp>div{border:1px solid #d6e2da;border-radius:10px;padding:7px 12px;background:#f6f9f7}
+.r-kp span{display:block;font-size:12px;color:#5f6f68}.r-kp b{display:block;font:700 20px/1.35 "Readex Pro",sans-serif;color:#2c5236}.r-kp small{display:block;font-size:11.5px;color:#5f6f68}
+.r-tb{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:6px}
+.r-tb th{background:#eaf1ec;color:#2c5236;font-weight:600;text-align:start;padding:5px 8px;border:1px solid #d6e2da}
+.r-tb td{padding:4px 8px;border:1px solid #e3ebe6;vertical-align:middle}.r-tb td.n{font-family:"Readex Pro",sans-serif;white-space:nowrap;text-align:center}
+.r-tb tr.mut td{color:#7a8a82}.r-tbb{width:28%}.r-tbb i{display:block;height:9px;border-radius:3px;background:#7fae84}
+.gsum{margin:8px 0 2px}.gsum.bad{color:#8a5a0c}
 .dfl{display:flex;flex-direction:column;gap:8px;margin:-4px 0 12px}
 .dfl>.chip{align-self:flex-start}
 .dfl>.chip.on{background:var(--g);border-color:var(--g);color:var(--on)}
@@ -833,7 +850,7 @@ v_details:'التفاصيل',v_impact:'النتيجة أو الأثر',v_notes:'
 del_q:'حذف «{0}» ومرفقاته نهائياً؟',deleted:'حُذف الإنجاز',
 r_title:'التقارير',r_sub:'حدّد الفترة، راجع التقرير، ثم حمّله أو انسخه وأرسله.',r_period:'الفترة',r_cats:'التصنيفات',r_order:'ترتيب التقرير',by_cat:'حسب التصنيف',by_date:'حسب التاريخ',
 ord_cat:'مجمّعة حسب التصنيف، ومرتبة داخل كل تصنيف من الأقدم إلى الأحدث.',ord_date:'مرتبة زمنياً بالتدريج من الأقدم إلى الأحدث، ومجمّعة حسب الشهر.',
-r_star:'البارزة فقط',r_notes:'إظهار الملاحظات',r_photos:'إظهار الصور المرفقة',r_addr:'مقدَّم إلى',r_addr_ph:'مثال: مدير إدارة العمليات',pdf:'تحميل PDF',copy:'نسخ كنص',preview:'معاينة التقرير',making:'جارٍ تجهيز التقرير…',
+r_kind:'نوع التقرير',rk_full:'مفصّل',rk_nums:'ملخص بالأرقام',rk_full_h:'كل إنجاز بتفاصيله ومرفقاته.',rk_nums_h:'أرقام فقط بدون تفاصيل الإنجازات، مناسب للعرض السريع على المدير.',r_show:'محتوى التقرير',r_goalsec:'الأهداف والمهام',r_sumsec:'ملخص الفترة وأبرز النتائج',r_impact:'نتيجة كل إنجاز',r_sig:'خانة التوقيع',rn_kick:'ملخص الإنجازات بالأرقام',rn_total:'إجمالي الإنجازات',rn_star:'إنجازات بارزة',rn_files:'المرفقات',rn_goals:'أهداف لها إنجازات',rn_tasks:'مهام لها إنجازات',rn_days:'أيام فيها إنجازات',rn_of:'{0} من {1}',rn_byg:'الإنجازات حسب الهدف',rn_byt:'الإنجازات حسب المهمة',rn_bym:'الإنجازات حسب الشهر',rn_count:'العدد',rn_share:'النسبة',rn_weight:'الوزن',rn_month:'الشهر',rn_none:'لا توجد',p_goal_tot:'مجموع الأوزان: {0}%',p_goal_ok:'مجموع الأوزان 100% ✓',p_goal_fix:'مجموع الأوزان {0}% — الأفضل يكون 100%.',r_star:'البارزة فقط',r_notes:'إظهار الملاحظات',r_photos:'إظهار الصور المرفقة',r_addr:'مقدَّم إلى',r_addr_ph:'مثال: مدير إدارة العمليات',pdf:'تحميل PDF',copy:'نسخ كنص',preview:'معاينة التقرير',making:'جارٍ تجهيز التقرير…',
 none_in:'لا توجد إنجازات في الفترة المختارة',r_noname:'اسمك غير موجود في التقرير.',copied:'نُسخ التقرير، الصقه في رسالة أو بريد',copy_manual:'انسخ النص التالي:',
 dl_na:'حفظ الملفات غير متاح في هذا العرض، استخدم «نسخ كنص»',pdf_fail:'تعذّر تجهيز ملف PDF، تأكد من الاتصال وحاول مرة أخرى',pdf_saved:'تم حفظ التقرير',saved:'تم الحفظ',
 e_declined:'أُلغي الحفظ',e_ext:'هذا النوع من الملفات لا يُحفظ من هنا',e_host:'التطبيق هنا لا يحفظ الملفات، افتح الصفحة من المتصفح',e_rate:'انتظر لحظة ثم حاول مرة أخرى',e_gen:'تعذّر حفظ الملف',
@@ -884,7 +901,7 @@ v_details:'Details',v_impact:'Result or impact',v_notes:'Notes',v_att:'Attachmen
 del_q:'Delete “{0}” and its attachments permanently?',deleted:'Achievement deleted',
 r_title:'Reports',r_sub:'Set the period, review the report, then download or copy and send it.',r_period:'Period',r_cats:'Categories',r_order:'Report order',by_cat:'By category',by_date:'By date',
 ord_cat:'Grouped by category, oldest to newest within each category.',ord_date:'In time order from oldest to newest, grouped by month.',
-r_star:'Key achievements only',r_notes:'Show notes',r_photos:'Show attached photos',r_addr:'Submitted to',r_addr_ph:'e.g. Operations Manager',pdf:'Download PDF',copy:'Copy as text',preview:'Report preview',making:'Preparing report…',
+r_kind:'Report type',rk_full:'Detailed',rk_nums:'Summary in numbers',rk_full_h:'Every achievement with its details and attachments.',rk_nums_h:'Numbers only, no achievement details — quick to show your manager.',r_show:'Report contents',r_goalsec:'Goals and tasks',r_sumsec:'Period summary and key results',r_impact:'Result of each achievement',r_sig:'Signature box',rn_kick:'Achievements in numbers',rn_total:'Total achievements',rn_star:'Key achievements',rn_files:'Attachments',rn_goals:'Goals with achievements',rn_tasks:'Tasks with achievements',rn_days:'Days with achievements',rn_of:'{0} of {1}',rn_byg:'Achievements by goal',rn_byt:'Achievements by task',rn_bym:'Achievements by month',rn_count:'Count',rn_share:'Share',rn_weight:'Weight',rn_month:'Month',rn_none:'None',p_goal_tot:'Weights total: {0}%',p_goal_ok:'Weights total 100% ✓',p_goal_fix:'Weights total {0}% — best to make it 100%.',r_star:'Key achievements only',r_notes:'Show notes',r_photos:'Show attached photos',r_addr:'Submitted to',r_addr_ph:'e.g. Operations Manager',pdf:'Download PDF',copy:'Copy as text',preview:'Report preview',making:'Preparing report…',
 none_in:'No achievements in the selected period',r_noname:'Your name is missing from the report.',copied:'Report copied — paste it into a message or email',copy_manual:'Copy the text below:',
 dl_na:'Saving files is unavailable here — use “Copy as text”',pdf_fail:'Could not build the PDF — check your connection and try again',pdf_saved:'Report saved',saved:'Saved',
 e_declined:'Save cancelled',e_ext:'This file type cannot be saved here',e_host:'This app cannot save files — open the page in a browser',e_rate:'Wait a moment and try again',e_gen:'Could not save the file',
@@ -1235,7 +1252,7 @@ function dlErr(e){const c=e&&e.code;return t(c==='declined'?'e_declined':c==='re
 async function saveFile(name,data){const dl=await getDL();if(!dl){toast(t('dl_na'));return false}try{await dl.save({filename:name,data});toast(t('saved'));return true}catch(e){toast(dlErr(e));return false}}
 
 /* ---------- report ---------- */
-const R={from:'',to:'',cats:null,group:'cat',star:false,notes:true,photos:true,appx:true,addr:''};
+const R={from:'',to:'',cats:null,group:'cat',star:false,notes:true,photos:true,appx:true,addr:'',kind:'full',goals:true,sum:true,impact:true,sig:true};
 function range(){const n=new Date();let a=R.from||ymd(new Date(n.getFullYear(),n.getMonth(),1)),b=R.to||ymd(n);if(a>b)[a,b]=[b,a];return[a,b]}
 function selected(){const[a,b]=range();return ITEMS.filter(i=>ovl(i,a,b)&&(!R.cats||R.cats.has(i.cat))&&(!R.star||i.star)).sort((x,y)=>x.date.localeCompare(y.date)||endOf(x).localeCompare(endOf(y)))}
 function renderReportControls(){
@@ -1243,6 +1260,8 @@ function renderReportControls(){
  $('#rCats').innerHTML=`<button type="button" class="chip${!R.cats?' on':''}" data-rc="">${t('all')}</button>`+CATS.map(c=>`<button type="button" class="chip${R.cats&&R.cats.has(c.id)?' on':''}" data-rc="${esc(c.id)}" style="--c:${okColor(c.c)}"><i></i>${esc(cName(c))}</button>`).join('');
  [...$('#rGroup').children].forEach(x=>x.classList.toggle('on',x.dataset.rg===R.group));
  $('#rHint').textContent=t(R.group==='cat'?'ord_cat':R.group==='goal'?'ord_goal':R.group==='task'?'ord_task':'ord_date');
+ [...$('#rKind').children].forEach(x=>x.classList.toggle('on',x.dataset.rk===R.kind));$('#rKindHint').textContent=t(R.kind==='nums'?'rk_nums_h':'rk_full_h');
+ $('#rFullOpts').hidden=R.kind==='nums';$('#btnZip').hidden=R.kind==='nums';
 }
 const H=(h,cls)=>{const d=document.createElement('div');d.className='rb'+(cls?' '+cls:'');d.innerHTML=h;return d};
 let ATT=[];
@@ -1261,27 +1280,54 @@ function reportBlocks(list){
  B.push(H(`<div class="r-head"><div class="r-kick">${t('rp_kick')}</div><div class="r-name">${esc(P.name||t('rp_name_ph'))}</div><div class="r-role">${esc([P.job,P.dept,P.org].filter(Boolean).join(' · ')||t('rp_role_ph'))}</div><div class="r-per">${esc(t('rp_per',fDate(a),fDate(b)))}</div></div><div class="r-info">${info.map(x=>`<div>${esc(x[0])}<b>${esc(x[1])}</b></div>`).join('')}</div>`));
  const ts=(P.tasks||[]).filter(x=>(x.t||'').trim());
  const gsR=(P.goals||[]).filter(x=>(x.t||'').trim());
- if(gsR.length)B.push(H(`<div class="r-h">${t('rp_goals')}</div><div class="r-tasks r-goals">${gsR.map((x,k)=>`<div><span>${k+1}</span><p style="margin:0">${esc(tName(x))}${x.w!=null?` <b>${x.w}%</b>`:''}</p><em>${countLbl(list.filter(i=>i.goal===x.id).length)}</em></div>`).join('')}</div>`));
- if(ts.length)B.push(H(`<div class="r-h">${t('rp_tasks')}</div><div class="r-tasks">${ts.map((x,k)=>`<div><span>${k+1}</span><p style="margin:0">${esc(tName(x))}</p><em>${countLbl(list.filter(i=>i.task===x.id).length)}</em></div>`).join('')}</div>`));
+ if(R.kind==='nums')return numsBlocks(list);
+ if(R.goals&&gsR.length)B.push(H(`<div class="r-h">${t('rp_goals')}</div><div class="r-tasks r-goals">${gsR.map((x,k)=>`<div><span>${k+1}</span><p style="margin:0">${esc(tName(x))}${x.w!=null?` <b>${x.w}%</b>`:''}</p><em>${countLbl(list.filter(i=>i.goal===x.id).length)}</em></div>`).join('')}</div>`));
+ if(R.goals&&ts.length)B.push(H(`<div class="r-h">${t('rp_tasks')}</div><div class="r-tasks">${ts.map((x,k)=>`<div><span>${k+1}</span><p style="margin:0">${esc(tName(x))}</p><em>${countLbl(list.filter(i=>i.task===x.id).length)}</em></div>`).join('')}</div>`));
  const used=CATS.concat([catOf('')]).map(c=>({c,n:list.filter(i=>catOf(i.cat).id===c.id).length})).filter(x=>x.n),mx=Math.max(1,...used.map(x=>x.n));
  const st=list.filter(i=>i.star).length,keys=list.filter(i=>TX(i,'impact')).sort((x,y)=>(y.star?1:0)-(x.star?1:0)).slice(0,5);
  if(list.length){
-  B.push(H(`<div class="r-h">${t('rp_sum')}</div><div class="r-sum"><div class="r-big"><b>${list.length}</b><span>${nounLbl(list.length)}</span></div><div class="r-bars">${used.map(x=>`<div class="r-bar"><span>${esc(cName(x.c))}</span><div><i style="width:${Math.round(x.n/mx*100)}%;background:${okColor(x.c.c)}"></i></div><em>${x.n}</em></div>`).join('')}<div style="font-size:12px;color:#5f6f68;margin-top:6px">${st?`${t('rp_starred')}: ${st}  ·  `:''}${t('rp_att')}: ${ATT.length}</div></div></div>`));
-  if(keys.length)B.push(H(`<div class="r-h">${t('rp_keys')}</div><div class="r-keys">${keys.map(i=>`<div><span>•</span><p><b>${esc(TX(i,'impact'))}</b> — ${esc(TX(i,'title'))}</p></div>`).join('')}</div>`));
+  if(R.sum)B.push(H(`<div class="r-h">${t('rp_sum')}</div><div class="r-sum"><div class="r-big"><b>${list.length}</b><span>${nounLbl(list.length)}</span></div><div class="r-bars">${used.map(x=>`<div class="r-bar"><span>${esc(cName(x.c))}</span><div><i style="width:${Math.round(x.n/mx*100)}%;background:${okColor(x.c.c)}"></i></div><em>${x.n}</em></div>`).join('')}<div style="font-size:12px;color:#5f6f68;margin-top:6px">${st?`${t('rp_starred')}: ${st}  ·  `:''}${t('rp_att')}: ${ATT.length}</div></div></div>`));
+  if(R.sum&&keys.length)B.push(H(`<div class="r-h">${t('rp_keys')}</div><div class="r-keys">${keys.map(i=>`<div><span>•</span><p><b>${esc(TX(i,'impact'))}</b> — ${esc(TX(i,'title'))}</p></div>`).join('')}</div>`));
  }else B.push(H(`<div class="r-empty">${t('rp_empty')}</div>`));
  const shown=new Set();
  const card=f=>{const n=ref.get(f.id),px=R.appx&&isPdfF(f);return`<div class="r-fc"${px?` data-att="${n}"`:''}><span class="r-ext">${esc(extOf(f.name))}</span><div><b>${esc(bareName(f.name))}</b><small>${t('rp_att_n',n)} · ${fSize(f.size||0)} · ${t(px?'rp_appx_go':'rp_in_zip')}</small></div></div>`};
  const item=i=>{const fl=(i.fileIds||[]).map(id=>FILES.get(id)).filter(Boolean),im=R.photos?fl.filter(isImg).slice(0,4):[],cards=fl.filter(f=>!im.includes(f));im.forEach(f=>shown.add(f.id));
   const tk=R.group!=='task'?taskName(i.task):'',gk=R.group!=='goal'?goalName(i.goal):'',nm=numTxt(i);
-  return H(`<div class="r-it"><div class="r-d">${esc(fItemDate(i))}<small>${t('rp_no_short')} ${fNo(i.no)}</small></div><div class="r-b"><div class="r-t">${i.star?'<span>★</span> ':''}${esc(TX(i,'title'))}</div>${gk?`<div class="r-tk">${t('rp_goal')}: ${esc(gk)}</div>`:''}${tk?`<div class="r-tk">${t('rp_task')}: ${esc(tk)}</div>`:''}${nm?`<div class="r-num">${esc(nm)}</div>`:''}${TX(i,'desc')?`<p>${esc(TX(i,'desc'))}</p>`:''}${TX(i,'impact')?`<div class="r-im">${t('rp_result')}: ${esc(TX(i,'impact'))}</div>`:''}${R.notes&&TX(i,'notes')?`<div class="r-nt">${t('rp_note')}: ${esc(TX(i,'notes'))}</div>`:''}${im.length?`<div class="r-ph">${im.map(f=>`<span class="r-phi"><img alt="" src="${urlOf(f.id)}"><b>${ref.get(f.id)}</b></span>`).join('')}</div>`:''}${cards.map(card).join('')}</div></div>`)};
+  return H(`<div class="r-it"><div class="r-d">${esc(fItemDate(i))}<small>${t('rp_no_short')} ${fNo(i.no)}</small></div><div class="r-b"><div class="r-t">${i.star?'<span>★</span> ':''}${esc(TX(i,'title'))}</div>${gk?`<div class="r-tk">${t('rp_goal')}: ${esc(gk)}</div>`:''}${tk?`<div class="r-tk">${t('rp_task')}: ${esc(tk)}</div>`:''}${nm?`<div class="r-num">${esc(nm)}</div>`:''}${TX(i,'desc')?`<p>${esc(TX(i,'desc'))}</p>`:''}${R.impact&&TX(i,'impact')?`<div class="r-im">${t('rp_result')}: ${esc(TX(i,'impact'))}</div>`:''}${R.notes&&TX(i,'notes')?`<div class="r-nt">${t('rp_note')}: ${esc(TX(i,'notes'))}</div>`:''}${im.length?`<div class="r-ph">${im.map(f=>`<span class="r-phi"><img alt="" src="${urlOf(f.id)}"><b>${ref.get(f.id)}</b></span>`).join('')}</div>`:''}${cards.map(card).join('')}</div></div>`)};
  if(list.length){
   for(const sc of secs){B.push(H(`<div class="r-cat"><i style="background:${sc.dot}"></i>${esc(sc.name)}<small>${countLbl(sc.items.length)}</small></div>`,'keep'));sc.items.forEach(i=>B.push(item(i)))}
   if(ATT.length){B.push(H(`<div class="r-h">${t('rp_index')}</div><div class="r-ir hd"><span>${t('rp_i_n')}</span><span>${t('rp_i_file')}</span><span>${t('rp_i_ach')}</span><span>${t('rp_i_where')}</span></div>`,'keep tight'));
    ATT.forEach(x=>{const px=R.appx&&isPdfF(x.f);B.push(H(`<div class="r-ir"${px?` data-att="${x.n}"`:''}><span>${x.n}</span><span>${esc(bareName(x.f.name))}</span><span>${fNo(x.i.no)}</span><span>${t(shown.has(x.f.id)?'rp_in_report':px?'rp_appx_go':'rp_in_zip')}</span></div>`,'tight'))})}
-  B.push(H(`<div class="r-sig"><div><span>${t('rp_sig1')}</span><i></i><small>${esc(P.name||'')}</small></div><div><span>${t('rp_sig2')}</span><i></i><small>${esc(P.mgr||'')}</small></div></div><div class="r-src">${t('rp_src')}</div>`));
+  B.push(H(`${R.sig?`<div class="r-sig"><div><span>${t('rp_sig1')}</span><i></i><small>${esc(P.name||'')}</small></div><div><span>${t('rp_sig2')}</span><i></i><small>${esc(P.mgr||'')}</small></div></div>`:''}<div class="r-src">${t('rp_src')}</div>`));
  }
  return B;
 }
+
+function numsData(list){const P=PROF,gs=(P.goals||[]).filter(x=>(x.t||'').trim()),ts=(P.tasks||[]).filter(x=>(x.t||'').trim()),n=list.length,pc=k=>n?Math.round(k/n*100)+'%':'—';
+ const files=list.reduce((a,i)=>a+(i.fileIds||[]).filter(id=>FILES.has(id)).length,0),star=list.filter(i=>i.star).length,days=new Set(list.map(i=>i.date)).size;
+ const byG=gs.map(x=>({name:tName(x),w:x.w,n:list.filter(i=>i.goal===x.id).length})),noG=list.filter(i=>!gs.some(x=>x.id===i.goal)).length;
+ const byT=ts.map(x=>({name:tName(x),n:list.filter(i=>i.task===x.id).length})),noT=list.filter(i=>!ts.some(x=>x.id===i.task)).length;
+ const mm=new Map();list.forEach(i=>{const k=i.date.slice(0,7);mm.set(k,(mm.get(k)||0)+1)});const byM=[...mm.keys()].sort().map(k=>({name:fMonth(k+'-01'),n:mm.get(k)}));
+ return {n,pc,files,star,days,gs,ts,byG,noG,byT,noT,byM,gCov:byG.filter(x=>x.n).length,tCov:byT.filter(x=>x.n).length};}
+function numsBlocks(list){const[a,b]=range(),P=PROF,B=[],D=numsData(list);
+ const info=[[t('rp_no'),P.no],[t('rp_mgr'),P.mgr],[t('rp_to'),R.addr],[t('rp_issued'),fDate(ymd(new Date()))]].filter(x=>(x[1]||'').trim());
+ B.push(H(`<div class="r-head"><div class="r-kick">${t('rn_kick')}</div><div class="r-name">${esc(P.name||t('rp_name_ph'))}</div><div class="r-role">${esc([P.job,P.dept,P.org].filter(Boolean).join(' · ')||t('rp_role_ph'))}</div><div class="r-per">${esc(t('rp_per',fDate(a),fDate(b)))}</div></div><div class="r-info">${info.map(x=>`<div>${esc(x[0])}<b>${esc(x[1])}</b></div>`).join('')}</div>`));
+ if(!D.n){B.push(H(`<div class="r-empty">${t('rp_empty')}</div>`));return B}
+ const kp=(l,v,s)=>`<div><span>${esc(l)}</span><b>${esc(String(v))}</b>${s?`<small>${esc(s)}</small>`:''}</div>`;
+ B.push(H(`<div class="r-kp">${kp(t('rn_total'),D.n,'')}${kp(t('rn_star'),D.star,D.pc(D.star))}${kp(t('rn_files'),D.files,'')}${kp(t('rn_goals'),D.gs.length?t('rn_of',D.gCov,D.gs.length):t('rn_none'),'')}${kp(t('rn_tasks'),D.ts.length?t('rn_of',D.tCov,D.ts.length):t('rn_none'),'')}${kp(t('rn_days'),D.days,'')}</div>`));
+ const tb=(title,head,rows)=>H(`<div class="r-h">${esc(title)}</div><table class="r-tb"><thead><tr>${head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`);
+ const bar=k=>`<td class="r-tbb"><i style="width:${D.n?Math.round(k/D.n*100):0}%"></i></td>`;
+ if(D.byG.length||D.noG){const anyW=D.byG.some(x=>x.w!=null);B.push(tb(t('rn_byg'),[t('rp_goal')].concat(anyW?[t('rn_weight')]:[]).concat([t('rn_count'),t('rn_share'),'']),D.byG.map(x=>`<tr><td>${esc(x.name)}</td>${anyW?`<td class="n">${x.w!=null?x.w+'%':'—'}</td>`:''}<td class="n"><b>${x.n}</b></td><td class="n">${D.pc(x.n)}</td>${bar(x.n)}</tr>`).concat(D.noG?[`<tr class="mut"><td>${esc(t('rp_no_goal'))}</td>${anyW?'<td class="n">—</td>':''}<td class="n"><b>${D.noG}</b></td><td class="n">${D.pc(D.noG)}</td>${bar(D.noG)}</tr>`]:[])))}
+ if(D.byT.length){B.push(tb(t('rn_byt'),[t('rp_task'),t('rn_count'),t('rn_share'),''],D.byT.map(x=>`<tr><td>${esc(x.name)}</td><td class="n"><b>${x.n}</b></td><td class="n">${D.pc(x.n)}</td>${bar(x.n)}</tr>`).concat(D.noT?[`<tr class="mut"><td>${esc(t('rp_no_task'))}</td><td class="n"><b>${D.noT}</b></td><td class="n">${D.pc(D.noT)}</td>${bar(D.noT)}</tr>`]:[])))}
+ B.push(tb(t('rn_bym'),[t('rn_month'),t('rn_count'),''],D.byM.map(x=>`<tr><td>${esc(x.name)}</td><td class="n"><b>${x.n}</b></td>${bar(x.n)}</tr>`)));
+ B.push(H(`${R.sig?`<div class="r-sig"><div><span>${t('rp_sig1')}</span><i></i><small>${esc(P.name||'')}</small></div><div><span>${t('rp_sig2')}</span><i></i><small>${esc(P.mgr||'')}</small></div></div>`:''}<div class="r-src">${t('rp_src')}</div>`));
+ return B;}
+function numsText(list,Ls){const D=numsData(list);Ls[0]=t('rn_kick');
+ Ls.push(t('rn_star')+': '+D.star,t('rn_files')+': '+D.files,t('rn_days')+': '+D.days);
+ if(D.gs.length){Ls.push('',t('rn_byg')+':');D.byG.forEach(x=>Ls.push('  - '+x.name+(x.w!=null?' ('+x.w+'%)':'')+': '+x.n+' · '+D.pc(x.n)));if(D.noG)Ls.push('  - '+t('rp_no_goal')+': '+D.noG)}
+ if(D.ts.length){Ls.push('',t('rn_byt')+':');D.byT.forEach(x=>Ls.push('  - '+x.name+': '+x.n+' · '+D.pc(x.n)));if(D.noT)Ls.push('  - '+t('rp_no_task')+': '+D.noT)}
+ if(D.byM.length){Ls.push('',t('rn_bym')+':');D.byM.forEach(x=>Ls.push('  - '+x.name+': '+x.n))}
+ return Ls.join('\n');}
 let PAGES=[];
 function buildReport(){
  const list=selected(),host=$('#paperHost');host.innerHTML='';PAGES=[];let inn;
@@ -1305,9 +1351,10 @@ function reportText(){
  const list=selected(),[a,b]=range(),P=PROF,Ls=[],sep=L()==='ar'?'، ':', ';
  Ls.push(t('rp_kick'));[['tx_name',P.name],['tx_job',P.job],['tx_dept',P.dept],['tx_org',P.org],['rp_no',P.no],['rp_mgr',P.mgr],['rp_to',R.addr]].forEach(([k,v])=>{if((v||'').trim())Ls.push(t(k)+': '+v)});
  Ls.push(t('tx_period')+': '+t('rp_per',fDate(a),fDate(b)));Ls.push(t('tx_count')+': '+list.length);
- const gT=(P.goals||[]).filter(x=>(x.t||'').trim());if(gT.length){Ls.push('');Ls.push(t('rp_goals')+':');gT.forEach((x,k)=>Ls.push('  '+(k+1)+'. '+tName(x)+(x.w!=null?' ('+x.w+'%)':'')))}
- const ts=(P.tasks||[]).filter(x=>(x.t||'').trim());if(ts.length){Ls.push('');Ls.push(t('rp_tasks')+':');ts.forEach((x,k)=>Ls.push('  '+(k+1)+'. '+tName(x)))}
- const one=i=>{Ls.push('');Ls.push('• ['+fNo(i.no)+'] '+(i.star?'★ ':'')+TX(i,'title')+' ('+fItemDate(i)+')');if(R.group!=='goal'&&goalName(i.goal))Ls.push('  '+t('rp_goal')+': '+goalName(i.goal));if(numTxt(i))Ls.push('  '+numTxt(i));if(R.group!=='task'&&taskName(i.task))Ls.push('  '+t('rp_task')+': '+taskName(i.task));if(TX(i,'desc'))Ls.push('  '+TX(i,'desc'));if(TX(i,'impact'))Ls.push('  '+t('rp_result')+': '+TX(i,'impact'));if(R.notes&&TX(i,'notes'))Ls.push('  '+t('rp_note')+': '+TX(i,'notes'));const fl=(i.fileIds||[]).map(id=>FILES.get(id)).filter(Boolean);if(fl.length)Ls.push('  '+t('rp_files')+': '+fl.map(f=>f.name).join(sep))};
+ if(R.kind==='nums')return numsText(list,Ls);
+ const gT=(P.goals||[]).filter(x=>(x.t||'').trim());if(R.goals&&gT.length){Ls.push('');Ls.push(t('rp_goals')+':');gT.forEach((x,k)=>Ls.push('  '+(k+1)+'. '+tName(x)+(x.w!=null?' ('+x.w+'%)':'')))}
+ const ts=(P.tasks||[]).filter(x=>(x.t||'').trim());if(R.goals&&ts.length){Ls.push('');Ls.push(t('rp_tasks')+':');ts.forEach((x,k)=>Ls.push('  '+(k+1)+'. '+tName(x)))}
+ const one=i=>{Ls.push('');Ls.push('• ['+fNo(i.no)+'] '+(i.star?'★ ':'')+TX(i,'title')+' ('+fItemDate(i)+')');if(R.group!=='goal'&&goalName(i.goal))Ls.push('  '+t('rp_goal')+': '+goalName(i.goal));if(numTxt(i))Ls.push('  '+numTxt(i));if(R.group!=='task'&&taskName(i.task))Ls.push('  '+t('rp_task')+': '+taskName(i.task));if(TX(i,'desc'))Ls.push('  '+TX(i,'desc'));if(R.impact&&TX(i,'impact'))Ls.push('  '+t('rp_result')+': '+TX(i,'impact'));if(R.notes&&TX(i,'notes'))Ls.push('  '+t('rp_note')+': '+TX(i,'notes'));const fl=(i.fileIds||[]).map(id=>FILES.get(id)).filter(Boolean);if(fl.length)Ls.push('  '+t('rp_files')+': '+fl.map(f=>f.name).join(sep))};
  for(const sc of sections(list)){if(R.group!=='date'){Ls.push('');Ls.push('▪ '+sc.name+' ('+sc.items.length+')')}sc.items.forEach(one)}
  return Ls.join('\n');
 }
@@ -1349,7 +1396,9 @@ async function makeZip(pdfBlob){await needLib('jszip');const z=new window.JSZip(
 let PEDIT=false,PTMP=[],PGOALS=[];
 const PF=[['name','p_name'],['job','p_job'],['dept','p_dept'],['org','p_org'],['no','p_no'],['mgr','p_mgr']];
 function renderTasksEd(){$('#pTasks').innerHTML=PTMP.map(x=>`<div class="trow"><input class="in" data-tid="${esc(x.id)}" value="${esc(tName(x))}" placeholder="${esc(t('p_task_ph'))}" maxlength="140"><button class="ib del" type="button" data-tdel="${esc(x.id)}" aria-label="${t('p_task_del')}">${IC.x}</button></div>`).join('')}
-function renderGoalsEd(){$('#pGoals').innerHTML=PGOALS.map(x=>`<div class="trow"><input class="in" data-gid="${esc(x.id)}" value="${esc(tName(x))}" placeholder="${esc(t('p_goal_ph'))}" maxlength="140"><input class="in wgt" data-gw="${esc(x.id)}" value="${x.w??''}" inputmode="numeric" maxlength="3" placeholder="%" aria-label="${t('p_goal_w')}"><button class="ib del" type="button" data-gdel="${esc(x.id)}" aria-label="${t('p_goal_del')}">${IC.x}</button></div>`).join('')}
+function goalSumHtml(){const ws=[...document.querySelectorAll('#pGoals [data-gw]')].map(e=>numF(e.value)).filter(v=>v!=null),tot=ws.reduce((a,b)=>a+Math.round(b),0);return ws.length?`<p class="hint gsum${tot===100?'':' bad'}" id="pGoalSum">${t(tot===100?'p_goal_ok':'p_goal_fix',tot)}</p>`:''}
+function updGoalSum(){const o=$('#pGoalSum'),h=goalSumHtml();if(o)o.outerHTML=h||'<span id="pGoalSum"></span>';}
+function renderGoalsEd(){$('#pGoals').innerHTML=PGOALS.map(x=>`<div class="trow"><input class="in" data-gid="${esc(x.id)}" value="${esc(tName(x))}" placeholder="${esc(t('p_goal_ph'))}" maxlength="140"><input class="in wgt" data-gw="${esc(x.id)}" value="${x.w??''}" inputmode="numeric" maxlength="3" placeholder="%" aria-label="${t('p_goal_w')}"><button class="ib del" type="button" data-gdel="${esc(x.id)}" aria-label="${t('p_goal_del')}">${IC.x}</button></div>`).join('')+'<span id="pGoalSum"></span>';updGoalSum()}
 function readGoalsEd(){document.querySelectorAll('#pGoals [data-gid]').forEach(e=>{const x=PGOALS.find(y=>y.id===e.dataset.gid);if(x&&e.value!==tName(x)){x.t=e.value;delete x.tr}});document.querySelectorAll('#pGoals [data-gw]').forEach(e=>{const x=PGOALS.find(y=>y.id===e.dataset.gw);if(x){const n=numF(e.value);x.w=n==null?null:Math.max(0,Math.min(100,Math.round(n)))}})}
 function readTasksEd(){document.querySelectorAll('#pTasks [data-tid]').forEach(e=>{const x=PTMP.find(y=>y.id===e.dataset.tid);if(x&&e.value!==tName(x)){x.t=e.value;delete x.tr}})}
 function renderProfile(){
@@ -1450,7 +1499,7 @@ async function scSave(){const btn=$('#scSave');btn.disabled=true;btn.textContent
 /* ---------- settings ---------- */
 function renderSettings(){
  const r=SET.rem,cc=id=>ITEMS.filter(i=>i.cat===id).length;
- $('#sBox').innerHTML=`<h3 class="sec first">${t('r_title')}</h3><div class="card rolebox"><span>${t('r_now')}</span><button type="button" class="btn sm" data-act="switchRole">${t('r_change')}</button></div><h3 class="sec">${t('s_lang')}</h3><div class="seg"><button type="button" data-lang="ar" class="${L()==='ar'?'on':''}">العربية</button><button type="button" data-lang="en" class="${L()==='en'?'on':''}">English</button></div>
+ $('#sBox').innerHTML=`<h3 class="sec first">${t('role_title')}</h3><div class="card rolebox"><span>${t('r_now')}</span><button type="button" class="btn sm" data-act="switchRole">${t('r_change')}</button></div><h3 class="sec">${t('s_lang')}</h3><div class="seg"><button type="button" data-lang="ar" class="${L()==='ar'?'on':''}">العربية</button><button type="button" data-lang="en" class="${L()==='en'?'on':''}">English</button></div>
  <h3 class="sec">${t('s_plan')}</h3><div class="card">${planHtml()}</div>${DEV?devHtml():''}
  <h3 class="sec">${t('s_sec')}</h3><div class="card"><span class="fl" style="margin-top:0">${t('auth_mode')}</span><div class="seg">${['pw','bio','stay'].map(m=>`<button type="button" data-am="${m}" class="${SET.auth===m?'on':''}">${t('am_'+m)}</button>`).join('')}</div><p class="hint">${t('am_'+(SET.auth||'pw')+'_h')}</p><div class="kv" style="margin-top:10px"><span>${t('a_no')}</span><b>${esc(ACC?ACC.no:'—')}</b></div><div class="btns"><button class="btn" id="bPw" type="button">${t('chpw')}</button><button class="btn danger" id="bOut" type="button">${t('logout')}</button></div></div>
  <h3 class="sec">${t('s_cal')}</h3><div class="seg"><button type="button" data-cal="gregory" class="${SET.cal==='gregory'?'on':''}">${t('greg')}</button><button type="button" data-cal="islamic-umalqura" class="${SET.cal!=='gregory'?'on':''}">${t('hijri')}</button></div>
@@ -1552,8 +1601,8 @@ window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
 document.addEventListener('submit',e=>{if(e.target.id==='auForm'){e.preventDefault();submitAuth()}});
 
 /* ---------- ميزان الأداء (merged app): date filter and account type ---------- */
-Object.assign(T.ar,{d_btn:'📅 البحث بالتاريخ',d_from:'من تاريخ',d_to:'إلى تاريخ',d_clear:'مسح',d_on:'📅 {0}',r_title:'نوع الحساب',r_now:'أنت في حساب الموظف (إنجازاتك).',r_change:'تغيير نوع الحساب'});
-Object.assign(T.en,{d_btn:'📅 Search by date',d_from:'From',d_to:'To',d_clear:'Clear',d_on:'📅 {0}',r_title:'Account type',r_now:'You are in the employee account (your achievements).',r_change:'Change account type'});
+Object.assign(T.ar,{d_btn:'📅 البحث بالتاريخ',d_from:'من تاريخ',d_to:'إلى تاريخ',d_clear:'مسح',d_on:'📅 {0}',role_title:'نوع الحساب',r_now:'أنت في حساب الموظف (إنجازاتك).',r_change:'تغيير نوع الحساب'});
+Object.assign(T.en,{d_btn:'📅 Search by date',d_from:'From',d_to:'To',d_clear:'Clear',d_on:'📅 {0}',role_title:'Account type',r_now:'You are in the employee account (your achievements).',r_change:'Change account type'});
 function dateLbl(){const b=document.getElementById('dTgl');if(!b)return;const on=!!(HF.from||HF.to);b.classList.toggle('on',on);
  const f=x=>x?fDate(x):'…';document.getElementById('dLbl').textContent=on?t('d_on',HF.from&&HF.to&&HF.from===HF.to?f(HF.from):f(HF.from)+' – '+f(HF.to)):t('d_btn');}
 document.addEventListener('click',e=>{const el=e.target.closest('#dTgl,#dClr,[data-act="switchRole"]');if(!el)return;
@@ -1602,6 +1651,7 @@ document.addEventListener('click',async e=>{
  if(d.save){const f=FILES.get(d.save);if(f)ensureBlob(f).then(b=>{if(b)saveFile(f.name,b);else toast(t('e_gen'))});return}
  if(d.rc!==undefined){const id=d.rc;if(!id)R.cats=null;else{if(!R.cats)R.cats=new Set();R.cats.has(id)?R.cats.delete(id):R.cats.add(id);if(!R.cats.size)R.cats=null}renderReportControls();return buildReport()}
  if(d.rg){R.group=d.rg;renderReportControls();return buildReport()}
+ if(d.rk){R.kind=d.rk;renderReportControls();return buildReport()}
  if(d.lang)return setLang(d.lang);
  if(d.am)return setAuthMode(d.am);
  if(d.cal){SET.cal=d.cal;DTFC.clear();await saveSet();return renderAll()}
@@ -1668,13 +1718,14 @@ document.addEventListener('input',e=>{
  if(x.id==='scName'){SC.name=x.value;return}
  if(x.closest('#shEdit')){dirty=true;if(x.id==='fTitle')x.classList.remove('err');if(x.id==='hWhat'||x.id==='hRes')renderHelper();return}
  if(x.id==='rAddr'){R.addr=x.value;return rebuild()}
+ if(x.dataset&&x.dataset.gw!==undefined)return updGoalSum();
 });
 document.addEventListener('change',async e=>{
  const x=e.target;if(!AUTH)return;
  if(x.id==='inImg'||x.id==='inDoc'||x.id==='inCam'){const fs=[...x.files];x.value='';if(fs.length)await addFiles(fs);return}
  if(x.id==='scCam'||x.id==='scGal'){const f=x.files[0];x.value='';if(!f)return;try{const src=await scLoad(f);scEdit({src,rot:0,flt:'doc',m:.04})}catch(err){toast(t('sc_fail'))}return}
  if(x.id==='rFrom'||x.id==='rTo'){R.from=$('#rFrom').value;R.to=$('#rTo').value;return rebuild()}
- if(['rStar','rNotes','rPhotos','rAppx'].includes(x.id)){R.star=$('#rStar').checked;R.notes=$('#rNotes').checked;R.photos=$('#rPhotos').checked;R.appx=$('#rAppx').checked;return buildReport()}
+ if(['rStar','rNotes','rPhotos','rAppx','rGoals','rSum','rImpact','rSig'].includes(x.id)){R.star=$('#rStar').checked;R.notes=$('#rNotes').checked;R.photos=$('#rPhotos').checked;R.appx=$('#rAppx').checked;R.goals=$('#rGoals').checked;R.sum=$('#rSum').checked;R.impact=$('#rImpact').checked;R.sig=$('#rSig').checked;return buildReport()}
  if(['nOn','nWork','nMonth','nBk','nTime'].includes(x.id)){SET.rem={on:$('#nOn').checked,time:$('#nTime').value||'14:00',work:$('#nWork').checked,month:$('#nMonth').checked,backup:$('#nBk').checked};$('#nTime').disabled=!SET.rem.on;await saveSet();updateBell();return}
  if(x.id==='inImp'){const f=x.files[0];x.value='';if(!f)return;
   try{const j=JSON.parse(await f.text());if(!j||j.app!=='injazi'||!Array.isArray(j.items))throw 0;
